@@ -1,0 +1,498 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		963E98941CA0CD7F00299B80 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98931CA0CD7F00299B80 /* AppDelegate.swift */; };
+		963E98961CA0CD7F00299B80 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98951CA0CD7F00299B80 /* ViewController.swift */; };
+		963E98981CA0CD7F00299B80 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 963E98971CA0CD7F00299B80 /* Assets.xcassets */; };
+		963E989B1CA0CD8000299B80 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 963E98991CA0CD8000299B80 /* Main.storyboard */; };
+		963E98A61CA0CD8000299B80 /* LifeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98A51CA0CD8000299B80 /* LifeTests.swift */; };
+		963E98B11CA0CD8000299B80 /* LifeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98B01CA0CD8000299B80 /* LifeUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		963E98A21CA0CD8000299B80 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 963E98881CA0CD7F00299B80 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 963E988F1CA0CD7F00299B80;
+			remoteInfo = Life;
+		};
+		963E98AD1CA0CD8000299B80 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 963E98881CA0CD7F00299B80 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 963E988F1CA0CD7F00299B80;
+			remoteInfo = Life;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		963E98901CA0CD7F00299B80 /* Life.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Life.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		963E98931CA0CD7F00299B80 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		963E98951CA0CD7F00299B80 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		963E98971CA0CD7F00299B80 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		963E989A1CA0CD8000299B80 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		963E989C1CA0CD8000299B80 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		963E98A11CA0CD8000299B80 /* LifeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LifeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		963E98A51CA0CD8000299B80 /* LifeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeTests.swift; sourceTree = "<group>"; };
+		963E98A71CA0CD8000299B80 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		963E98AC1CA0CD8000299B80 /* LifeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LifeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		963E98B01CA0CD8000299B80 /* LifeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeUITests.swift; sourceTree = "<group>"; };
+		963E98B21CA0CD8000299B80 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		963E988D1CA0CD7F00299B80 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		963E989E1CA0CD8000299B80 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		963E98A91CA0CD8000299B80 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		963E98871CA0CD7F00299B80 = {
+			isa = PBXGroup;
+			children = (
+				963E98921CA0CD7F00299B80 /* Life */,
+				963E98A41CA0CD8000299B80 /* LifeTests */,
+				963E98AF1CA0CD8000299B80 /* LifeUITests */,
+				963E98911CA0CD7F00299B80 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		963E98911CA0CD7F00299B80 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				963E98901CA0CD7F00299B80 /* Life.app */,
+				963E98A11CA0CD8000299B80 /* LifeTests.xctest */,
+				963E98AC1CA0CD8000299B80 /* LifeUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		963E98921CA0CD7F00299B80 /* Life */ = {
+			isa = PBXGroup;
+			children = (
+				963E98931CA0CD7F00299B80 /* AppDelegate.swift */,
+				963E98951CA0CD7F00299B80 /* ViewController.swift */,
+				963E98971CA0CD7F00299B80 /* Assets.xcassets */,
+				963E98991CA0CD8000299B80 /* Main.storyboard */,
+				963E989C1CA0CD8000299B80 /* Info.plist */,
+			);
+			path = Life;
+			sourceTree = "<group>";
+		};
+		963E98A41CA0CD8000299B80 /* LifeTests */ = {
+			isa = PBXGroup;
+			children = (
+				963E98A51CA0CD8000299B80 /* LifeTests.swift */,
+				963E98A71CA0CD8000299B80 /* Info.plist */,
+			);
+			path = LifeTests;
+			sourceTree = "<group>";
+		};
+		963E98AF1CA0CD8000299B80 /* LifeUITests */ = {
+			isa = PBXGroup;
+			children = (
+				963E98B01CA0CD8000299B80 /* LifeUITests.swift */,
+				963E98B21CA0CD8000299B80 /* Info.plist */,
+			);
+			path = LifeUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		963E988F1CA0CD7F00299B80 /* Life */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 963E98B51CA0CD8000299B80 /* Build configuration list for PBXNativeTarget "Life" */;
+			buildPhases = (
+				963E988C1CA0CD7F00299B80 /* Sources */,
+				963E988D1CA0CD7F00299B80 /* Frameworks */,
+				963E988E1CA0CD7F00299B80 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Life;
+			productName = Life;
+			productReference = 963E98901CA0CD7F00299B80 /* Life.app */;
+			productType = "com.apple.product-type.application";
+		};
+		963E98A01CA0CD8000299B80 /* LifeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 963E98B81CA0CD8000299B80 /* Build configuration list for PBXNativeTarget "LifeTests" */;
+			buildPhases = (
+				963E989D1CA0CD8000299B80 /* Sources */,
+				963E989E1CA0CD8000299B80 /* Frameworks */,
+				963E989F1CA0CD8000299B80 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				963E98A31CA0CD8000299B80 /* PBXTargetDependency */,
+			);
+			name = LifeTests;
+			productName = LifeTests;
+			productReference = 963E98A11CA0CD8000299B80 /* LifeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		963E98AB1CA0CD8000299B80 /* LifeUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 963E98BB1CA0CD8000299B80 /* Build configuration list for PBXNativeTarget "LifeUITests" */;
+			buildPhases = (
+				963E98A81CA0CD8000299B80 /* Sources */,
+				963E98A91CA0CD8000299B80 /* Frameworks */,
+				963E98AA1CA0CD8000299B80 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				963E98AE1CA0CD8000299B80 /* PBXTargetDependency */,
+			);
+			name = LifeUITests;
+			productName = LifeUITests;
+			productReference = 963E98AC1CA0CD8000299B80 /* LifeUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		963E98881CA0CD7F00299B80 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 0720;
+				LastUpgradeCheck = 0720;
+				ORGANIZATIONNAME = "Jason Bagley";
+				TargetAttributes = {
+					963E988F1CA0CD7F00299B80 = {
+						CreatedOnToolsVersion = 7.2.1;
+					};
+					963E98A01CA0CD8000299B80 = {
+						CreatedOnToolsVersion = 7.2.1;
+						TestTargetID = 963E988F1CA0CD7F00299B80;
+					};
+					963E98AB1CA0CD8000299B80 = {
+						CreatedOnToolsVersion = 7.2.1;
+						TestTargetID = 963E988F1CA0CD7F00299B80;
+					};
+				};
+			};
+			buildConfigurationList = 963E988B1CA0CD7F00299B80 /* Build configuration list for PBXProject "Life" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = English;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 963E98871CA0CD7F00299B80;
+			productRefGroup = 963E98911CA0CD7F00299B80 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				963E988F1CA0CD7F00299B80 /* Life */,
+				963E98A01CA0CD8000299B80 /* LifeTests */,
+				963E98AB1CA0CD8000299B80 /* LifeUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		963E988E1CA0CD7F00299B80 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				963E98981CA0CD7F00299B80 /* Assets.xcassets in Resources */,
+				963E989B1CA0CD8000299B80 /* Main.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		963E989F1CA0CD8000299B80 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		963E98AA1CA0CD8000299B80 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		963E988C1CA0CD7F00299B80 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				963E98961CA0CD7F00299B80 /* ViewController.swift in Sources */,
+				963E98941CA0CD7F00299B80 /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		963E989D1CA0CD8000299B80 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				963E98A61CA0CD8000299B80 /* LifeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		963E98A81CA0CD8000299B80 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				963E98B11CA0CD8000299B80 /* LifeUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		963E98A31CA0CD8000299B80 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 963E988F1CA0CD7F00299B80 /* Life */;
+			targetProxy = 963E98A21CA0CD8000299B80 /* PBXContainerItemProxy */;
+		};
+		963E98AE1CA0CD8000299B80 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 963E988F1CA0CD7F00299B80 /* Life */;
+			targetProxy = 963E98AD1CA0CD8000299B80 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		963E98991CA0CD8000299B80 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				963E989A1CA0CD8000299B80 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		963E98B31CA0CD8000299B80 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.11;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		963E98B41CA0CD8000299B80 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.11;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		963E98B61CA0CD8000299B80 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Life/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.jasonbagley.Life;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		963E98B71CA0CD8000299B80 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Life/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.jasonbagley.Life;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		963E98B91CA0CD8000299B80 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = LifeTests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.jasonbagley.LifeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Life.app/Contents/MacOS/Life";
+			};
+			name = Debug;
+		};
+		963E98BA1CA0CD8000299B80 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = LifeTests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.jasonbagley.LifeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Life.app/Contents/MacOS/Life";
+			};
+			name = Release;
+		};
+		963E98BC1CA0CD8000299B80 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = LifeUITests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.jasonbagley.LifeUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = Life;
+				USES_XCTRUNNER = YES;
+			};
+			name = Debug;
+		};
+		963E98BD1CA0CD8000299B80 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = LifeUITests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.jasonbagley.LifeUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = Life;
+				USES_XCTRUNNER = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		963E988B1CA0CD7F00299B80 /* Build configuration list for PBXProject "Life" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				963E98B31CA0CD8000299B80 /* Debug */,
+				963E98B41CA0CD8000299B80 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		963E98B51CA0CD8000299B80 /* Build configuration list for PBXNativeTarget "Life" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				963E98B61CA0CD8000299B80 /* Debug */,
+				963E98B71CA0CD8000299B80 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+		};
+		963E98B81CA0CD8000299B80 /* Build configuration list for PBXNativeTarget "LifeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				963E98B91CA0CD8000299B80 /* Debug */,
+				963E98BA1CA0CD8000299B80 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+		};
+		963E98BB1CA0CD8000299B80 /* Build configuration list for PBXNativeTarget "LifeUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				963E98BC1CA0CD8000299B80 /* Debug */,
+				963E98BD1CA0CD8000299B80 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 963E98881CA0CD7F00299B80 /* Project object */;
+}
