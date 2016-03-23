@@ -8,11 +8,16 @@
 
 /* Begin PBXBuildFile section */
 		963E98941CA0CD7F00299B80 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98931CA0CD7F00299B80 /* AppDelegate.swift */; };
-		963E98961CA0CD7F00299B80 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98951CA0CD7F00299B80 /* ViewController.swift */; };
+		963E98961CA0CD7F00299B80 /* LifeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98951CA0CD7F00299B80 /* LifeViewController.swift */; };
 		963E98981CA0CD7F00299B80 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 963E98971CA0CD7F00299B80 /* Assets.xcassets */; };
 		963E989B1CA0CD8000299B80 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 963E98991CA0CD8000299B80 /* Main.storyboard */; };
 		963E98A61CA0CD8000299B80 /* LifeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98A51CA0CD8000299B80 /* LifeTests.swift */; };
 		963E98B11CA0CD8000299B80 /* LifeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98B01CA0CD8000299B80 /* LifeUITests.swift */; };
+		963E98BF1CA0CDC100299B80 /* Matrix.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98BE1CA0CDC100299B80 /* Matrix.swift */; };
+		963E98C11CA0CEA800299B80 /* World.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98C01CA0CEA800299B80 /* World.swift */; };
+		963E98C31CA0D03300299B80 /* GameOfLife.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98C21CA0D03300299B80 /* GameOfLife.swift */; };
+		963E98C51CA0D15300299B80 /* LifeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98C41CA0D15300299B80 /* LifeView.swift */; };
+		96AD973D1CA23C090035E676 /* WorldTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96AD973C1CA23C090035E676 /* WorldTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -35,7 +40,7 @@
 /* Begin PBXFileReference section */
 		963E98901CA0CD7F00299B80 /* Life.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Life.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		963E98931CA0CD7F00299B80 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		963E98951CA0CD7F00299B80 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		963E98951CA0CD7F00299B80 /* LifeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeViewController.swift; sourceTree = "<group>"; };
 		963E98971CA0CD7F00299B80 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		963E989A1CA0CD8000299B80 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		963E989C1CA0CD8000299B80 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -45,6 +50,11 @@
 		963E98AC1CA0CD8000299B80 /* LifeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LifeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		963E98B01CA0CD8000299B80 /* LifeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeUITests.swift; sourceTree = "<group>"; };
 		963E98B21CA0CD8000299B80 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		963E98BE1CA0CDC100299B80 /* Matrix.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Matrix.swift; sourceTree = "<group>"; };
+		963E98C01CA0CEA800299B80 /* World.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = World.swift; sourceTree = "<group>"; };
+		963E98C21CA0D03300299B80 /* GameOfLife.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GameOfLife.swift; sourceTree = "<group>"; };
+		963E98C41CA0D15300299B80 /* LifeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LifeView.swift; sourceTree = "<group>"; };
+		96AD973C1CA23C090035E676 /* WorldTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WorldTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -96,9 +106,12 @@
 			isa = PBXGroup;
 			children = (
 				963E98931CA0CD7F00299B80 /* AppDelegate.swift */,
-				963E98951CA0CD7F00299B80 /* ViewController.swift */,
+				963E98C21CA0D03300299B80 /* GameOfLife.swift */,
+				963E98951CA0CD7F00299B80 /* LifeViewController.swift */,
+				963E98BE1CA0CDC100299B80 /* Matrix.swift */,
+				963E98C61CA0DBDE00299B80 /* UI */,
+				963E98C01CA0CEA800299B80 /* World.swift */,
 				963E98971CA0CD7F00299B80 /* Assets.xcassets */,
-				963E98991CA0CD8000299B80 /* Main.storyboard */,
 				963E989C1CA0CD8000299B80 /* Info.plist */,
 			);
 			path = Life;
@@ -108,6 +121,7 @@
 			isa = PBXGroup;
 			children = (
 				963E98A51CA0CD8000299B80 /* LifeTests.swift */,
+				96AD973C1CA23C090035E676 /* WorldTests.swift */,
 				963E98A71CA0CD8000299B80 /* Info.plist */,
 			);
 			path = LifeTests;
@@ -120,6 +134,15 @@
 				963E98B21CA0CD8000299B80 /* Info.plist */,
 			);
 			path = LifeUITests;
+			sourceTree = "<group>";
+		};
+		963E98C61CA0DBDE00299B80 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				963E98991CA0CD8000299B80 /* Main.storyboard */,
+				963E98C41CA0D15300299B80 /* LifeView.swift */,
+			);
+			name = UI;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -252,8 +275,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				963E98961CA0CD7F00299B80 /* ViewController.swift in Sources */,
+				963E98C51CA0D15300299B80 /* LifeView.swift in Sources */,
+				963E98C31CA0D03300299B80 /* GameOfLife.swift in Sources */,
+				963E98961CA0CD7F00299B80 /* LifeViewController.swift in Sources */,
 				963E98941CA0CD7F00299B80 /* AppDelegate.swift in Sources */,
+				963E98C11CA0CEA800299B80 /* World.swift in Sources */,
+				963E98BF1CA0CDC100299B80 /* Matrix.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -261,6 +288,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				96AD973D1CA23C090035E676 /* WorldTests.swift in Sources */,
 				963E98A61CA0CD8000299B80 /* LifeTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -475,6 +503,7 @@
 				963E98B71CA0CD8000299B80 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 		963E98B81CA0CD8000299B80 /* Build configuration list for PBXNativeTarget "LifeTests" */ = {
 			isa = XCConfigurationList;
@@ -483,6 +512,7 @@
 				963E98BA1CA0CD8000299B80 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 		963E98BB1CA0CD8000299B80 /* Build configuration list for PBXNativeTarget "LifeUITests" */ = {
 			isa = XCConfigurationList;
@@ -491,6 +521,7 @@
 				963E98BD1CA0CD8000299B80 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};

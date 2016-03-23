@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="6198" systemVersion="14A297b" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" initialViewController="B8D-0N-5wS">
+<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="10116" systemVersion="15E64a" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" initialViewController="B8D-0N-5wS">
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="6198"/>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="10116"/>
     </dependencies>
     <scenes>
         <!--Application-->
@@ -18,6 +19,13 @@
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                             <connections>
                                                 <action selector="orderFrontStandardAboutPanel:" target="Ady-hI-5gd" id="Exp-CZ-Vem"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem isSeparatorItem="YES" id="Ipw-bK-kqA"/>
+                                        <menuItem title="Seed" keyEquivalent="s" id="1sl-dr-R0a">
+                                            <modifierMask key="keyEquivalentModifierMask" option="YES"/>
+                                            <connections>
+                                                <action selector="seed:" target="Ady-hI-5gd" id="KjS-1a-TFx"/>
                                             </connections>
                                         </menuItem>
                                         <menuItem isSeparatorItem="YES" id="VOq-y0-SEH"/>
@@ -641,12 +649,12 @@
                         <outlet property="delegate" destination="Voe-Tx-rLC" id="PrD-fu-P6m"/>
                     </connections>
                 </application>
-                <customObject id="Voe-Tx-rLC" customClass="AppDelegate" customModuleProvider="target"/>
+                <customObject id="Voe-Tx-rLC" customClass="AppDelegate" customModule="Life" customModuleProvider="target"/>
                 <customObject id="Ady-hI-5gd" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="75" y="0.0"/>
         </scene>
-        <!--Window Controller - Window-->
+        <!--Window Controller-->
         <scene sceneID="R2V-B0-nI4">
             <objects>
                 <windowController id="B8D-0N-5wS" sceneMemberID="viewController">
@@ -664,14 +672,62 @@
             </objects>
             <point key="canvasLocation" x="75" y="250"/>
         </scene>
-        <!--View Controller-->
+        <!--Life-->
         <scene sceneID="hIz-AP-VOD">
             <objects>
-                <viewController id="XfG-lQ-9wD" customClass="ViewController" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController title="Life" id="XfG-lQ-9wD" customClass="LifeViewController" customModule="Life" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" id="m2S-Jp-Qdl">
                         <rect key="frame" x="0.0" y="0.0" width="480" height="270"/>
                         <autoresizingMask key="autoresizingMask"/>
+                        <subviews>
+                            <customView translatesAutoresizingMaskIntoConstraints="NO" id="lMY-7G-y9c" customClass="LifeView" customModule="Life" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="0.0" width="480" height="270"/>
+                                <subviews>
+                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="fUE-Db-na7">
+                                        <rect key="frame" x="18" y="214" width="101" height="36"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="97" id="0P5-in-RJm"/>
+                                            <constraint firstAttribute="height" constant="36" id="vIR-sT-lRy"/>
+                                        </constraints>
+                                        <textFieldCell key="cell" lineBreakMode="truncatingHead" refusesFirstResponder="YES" allowsUndo="NO" sendsActionOnEndEditing="YES" alignment="center" title="Gen" id="HwL-Qt-aII">
+                                            <font key="font" size="24" name="Bauhaus93"/>
+                                            <color key="textColor" red="0.96885561943054199" green="0.0" blue="0.15269093215465546" alpha="1" colorSpace="calibratedRGB"/>
+                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="fUE-Db-na7" firstAttribute="top" secondItem="lMY-7G-y9c" secondAttribute="top" constant="20" symbolic="YES" id="8K4-12-YqG"/>
+                                    <constraint firstItem="fUE-Db-na7" firstAttribute="leading" secondItem="lMY-7G-y9c" secondAttribute="leading" constant="20" symbolic="YES" id="svh-GU-20t"/>
+                                </constraints>
+                            </customView>
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="bXv-DZ-afp">
+                                <rect key="frame" x="157" y="113" width="166" height="36"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="162" id="4Bb-h7-IMY"/>
+                                    <constraint firstAttribute="height" constant="36" id="Vzx-zj-pTV"/>
+                                </constraints>
+                                <textFieldCell key="cell" lineBreakMode="truncatingHead" refusesFirstResponder="YES" allowsUndo="NO" sendsActionOnEndEditing="YES" alignment="center" title="Reached Stasis" id="ikf-0Z-CEv">
+                                    <font key="font" size="24" name="Bauhaus93"/>
+                                    <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="bXv-DZ-afp" firstAttribute="centerY" secondItem="m2S-Jp-Qdl" secondAttribute="centerY" constant="4" id="0bL-s2-iIy"/>
+                            <constraint firstItem="lMY-7G-y9c" firstAttribute="top" secondItem="m2S-Jp-Qdl" secondAttribute="top" id="1NJ-cW-7bo"/>
+                            <constraint firstItem="bXv-DZ-afp" firstAttribute="centerX" secondItem="m2S-Jp-Qdl" secondAttribute="centerX" id="8ah-O4-3IN"/>
+                            <constraint firstItem="lMY-7G-y9c" firstAttribute="leading" secondItem="m2S-Jp-Qdl" secondAttribute="leading" id="Ohp-LY-Dhw"/>
+                            <constraint firstItem="lMY-7G-y9c" firstAttribute="centerY" secondItem="bXv-DZ-afp" secondAttribute="centerY" constant="-4" id="Q1b-5j-0YS"/>
+                            <constraint firstItem="lMY-7G-y9c" firstAttribute="centerX" secondItem="bXv-DZ-afp" secondAttribute="centerX" id="mAp-az-3ZE"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="fGenLabel" destination="fUE-Db-na7" id="JGf-75-n46"/>
+                        <outlet property="fStasisLabel" destination="bXv-DZ-afp" id="1Fn-Rm-b0D"/>
+                        <outlet property="lifeView" destination="lMY-7G-y9c" id="omO-cQ-Mpz"/>
+                    </connections>
                 </viewController>
                 <customObject id="rPt-NT-nkU" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
             </objects>

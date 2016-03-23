@@ -38,16 +38,6 @@
                ReferencedContainer = "container:Life.xcodeproj">
             </BuildableReference>
          </TestableReference>
-         <TestableReference
-            skipped = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "963E98AB1CA0CD8000299B80"
-               BuildableName = "LifeUITests.xctest"
-               BlueprintName = "LifeUITests"
-               ReferencedContainer = "container:Life.xcodeproj">
-            </BuildableReference>
-         </TestableReference>
       </Testables>
       <MacroExpansion>
          <BuildableReference
