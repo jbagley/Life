@@ -702,9 +702,9 @@
                                 </constraints>
                             </customView>
                             <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="bXv-DZ-afp">
-                                <rect key="frame" x="157" y="113" width="166" height="36"/>
+                                <rect key="frame" x="107" y="113" width="266" height="36"/>
                                 <constraints>
-                                    <constraint firstAttribute="width" constant="162" id="4Bb-h7-IMY"/>
+                                    <constraint firstAttribute="width" constant="262" id="4Bb-h7-IMY"/>
                                     <constraint firstAttribute="height" constant="36" id="Vzx-zj-pTV"/>
                                 </constraints>
                                 <textFieldCell key="cell" lineBreakMode="truncatingHead" refusesFirstResponder="YES" allowsUndo="NO" sendsActionOnEndEditing="YES" alignment="center" title="Reached Stasis" id="ikf-0Z-CEv">

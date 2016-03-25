@@ -9,7 +9,7 @@
 import Foundation
 
 
-public class World : Matrix
+public final class World : Matrix
 {
    override init(rows: Int, cols: Int)
    {
@@ -49,12 +49,12 @@ public class World : Matrix
     */
    func ProcessCells(closure: (row: Int, col: Int, neighborhood: Matrix) -> Void)
    {
-      var rowSlices = [ self.Row(fRows - 1), self.Row(0), self.Row(1) ]
+      fRowSlices[0] = self.Row(fRows - 1)
+      fRowSlices[1] = self.Row(0)
+      fRowSlices[2] = self.Row(1)
+      
       var nextRowIndex = 1
-      
-      var neighborhood = Matrix(rows: 3, cols: 3)
-      
-      var gridIndex: Int = 0
+
       for r in 0..<fRows
       {
          var prevCol = fCols - 1
@@ -63,18 +63,17 @@ public class World : Matrix
             let nextCol = (c + 1) % fCols
 
             self.GatherNeighbors(prev: prevCol, next: nextCol,
-                                 rowSlices: rowSlices, rowLen: fCols,
-                                 neighbors: &neighborhood)
+                                 rowSlices: fRowSlices, rowLen: fCols,
+                                 neighbors: &fNeighborhood)
             
-            closure(row: r, col: c, neighborhood: neighborhood)
+            prevCol = c // update this here, so we call closure last for tail call elimination?
             
-            gridIndex += 1
-            prevCol = c
+            closure(row: r, col: c, neighborhood: fNeighborhood)
          }
          
          nextRowIndex = (nextRowIndex + 1) % fRows
-         rowSlices.removeAtIndex(0)
-         rowSlices.append(self.Row(nextRowIndex))
+         fRowSlices.removeAtIndex(0)
+         fRowSlices.append(self.Row(nextRowIndex))
       }
    }
    
@@ -85,8 +84,8 @@ public class World : Matrix
     * @param next The final column index to include which may be less than prev
     * @returns Array of the values of the three rows from prev to next, wrapping.
     */
-   func GatherNeighbors(prev prev: Int, next: Int, rowSlices: [ArraySlice<Float>],
-                             rowLen: Int, inout neighbors: Matrix) -> Matrix
+   private func GatherNeighbors(prev prev: Int, next: Int, rowSlices: [ArraySlice<Float>],
+                             rowLen: Int, inout neighbors: Matrix)
    {
       assert(prev != next, "Invalid column range passed to gather neighbors, column \(prev) to \(next).")
 
@@ -108,9 +107,12 @@ public class World : Matrix
             start = (start + 1) % rowLen
          }
       }
-      return neighbors
    }
    
+   
+   // Caches of objects used in cell processing
+   var fRowSlices = [ArraySlice<Float>](count: 3, repeatedValue: ArraySlice<Float>())
+   var fNeighborhood = Matrix(rows: 3, cols: 3)
 #endif
 
 }

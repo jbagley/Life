@@ -17,7 +17,7 @@ public class Matrix
 {
    let fRows: Int
    let fCols: Int
-   var fGrid: [Float] // Float cell values to support using Accelerate framework
+   var fGrid: [Float]
    var length: Int { return fGrid.count }
    
    init(rows: Int, cols: Int)
@@ -39,12 +39,12 @@ public class Matrix
       set { fGrid[index] = newValue }
    }
    
-   func forEach(body: (value: Float) -> Void)
+   final func forEach(body: (value: Float) -> Void)
    {
       fGrid.forEach(body)
    }
    
-   func ValidatedIndex(row: Int, _ col: Int) -> Int
+   private func ValidatedIndex(row: Int, _ col: Int) -> Int
    {
       let i = row * fCols + col
       assert(i < self.length, "Invalid subscripts, row \(row), column \(col) = \(i), where grid length is \(self.length).")

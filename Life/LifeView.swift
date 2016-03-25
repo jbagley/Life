@@ -80,15 +80,16 @@ public class LifeView : NSView
          self.CacheCellBounds()
       }
       
+      CGContextSetAllowsAntialiasing(ctx, true)
       CGContextSetFillColorWithColor(ctx, fLiveColor)
       
       let world = self.fLife!.currentWorld
       
-      // Cache live cell bounds
+      // Cache live cell bounds, dead cells are background color.
       fLiveCellCache.removeAll()
       for (index, val) in world.fGrid.enumerate()
       {
-         if (val == 1.0)
+         if (1.0 == val)
          {
             fLiveCellCache.append(NSRectToCGRect(fCellBounds[index]))
          }
@@ -133,7 +134,7 @@ public class LifeView : NSView
    var fCellBounds: [NSRect]
    var fLiveCellCache: [CGRect]
    
-   @IBOutlet var fLife: GameOfLife? = nil
+   var fLife: GameOfLife? = nil
    
    @IBOutlet var fLiveColor: CGColor! = NSColor.greenColor().CGColor
    @IBOutlet var fDeadColor: CGColor! = NSColor.cyanColor().CGColor

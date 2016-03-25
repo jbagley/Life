@@ -21,9 +21,9 @@ class LifeViewController: NSViewController
    {
       super.viewDidLoad()
       
-      self.lifeView.fLife = GameOfLife(born: [0.0], staysAlive: [2.0],
+      self.lifeView.fLife = GameOfLife(born: [3.0], staysAlive: [2.0, 3.0],
                                        initialDensity: 0.2,
-                                       rows: 10, columns: 100)
+                                       rows: 100, columns: 100)
       
       self.fGenLabel?.wantsLayer = true
       self.fGenLabel?.layer?.shadowOffset = NSMakeSize(-3, 4)
@@ -73,7 +73,8 @@ class LifeViewController: NSViewController
    {
       fGenLabel?.hidden = false;
       fStasisLabel.hidden = true;
-      fTimer = NSTimer.scheduledTimerWithTimeInterval(1.0 / 5.0, target: self,
+      // 60 fps
+      fTimer = NSTimer.scheduledTimerWithTimeInterval(0.0167, target: self,
                                                       selector: #selector(Tick),
                                                       userInfo: nil, repeats: true)
    }
@@ -87,10 +88,15 @@ class LifeViewController: NSViewController
    
    func Tick()
    {
+      let started = NSDate().timeIntervalSince1970
+      
       self.lifeView.fLife!.tick()
+      
+      let ended = NSDate().timeIntervalSince1970
 
       if (self.lifeView.fLife!.reachedStasis())
       {
+         fStasisLabel.stringValue = "Reached Stasis: \(fGeneration)"
          fStasisLabel.hidden = false;
          fGenLabel?.hidden = true;
 
@@ -98,6 +104,18 @@ class LifeViewController: NSViewController
          fGeneration = 1
          
          return;
+      }
+      
+      fTickTiming.append(ended - started)
+      if (0 == fTickTiming.count % 100)
+      {
+         var sum: NSTimeInterval = 0
+         for delta in fTickTiming
+         {
+            sum += delta
+         }
+         print("Avg tick time in 100 generations \(sum / Double(fTickTiming.count))")
+         fTickTiming.removeAll()
       }
       
       dispatch_after(DISPATCH_TIME_NOW, dispatch_get_main_queue())
@@ -118,5 +136,7 @@ class LifeViewController: NSViewController
    @IBOutlet var fStasisLabel: NSTextField!
    
    var fTimer = NSTimer()
+   
+   var fTickTiming = [NSTimeInterval]()
 }
 
