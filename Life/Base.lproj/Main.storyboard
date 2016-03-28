@@ -738,16 +738,41 @@
                                     <constraint firstItem="fUE-Db-na7" firstAttribute="leading" secondItem="lMY-7G-y9c" secondAttribute="leading" constant="10" id="svh-GU-20t"/>
                                 </constraints>
                             </customView>
+                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="SaO-2D-W74">
+                                <rect key="frame" x="17" y="189" width="72" height="32"/>
+                                <buttonCell key="cell" type="push" title="Clear" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="UFB-4z-cSa">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="clear:" target="rPt-NT-nkU" id="Ipv-LU-KdO"/>
+                                </connections>
+                            </button>
+                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="bdC-Dk-fZs">
+                                <rect key="frame" x="14" y="222" width="77" height="32"/>
+                                <buttonCell key="cell" type="push" title="Pause" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="pw3-qc-ne9">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="pausePlay:" target="rPt-NT-nkU" id="XWb-Ri-fj8"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <constraints>
                             <constraint firstItem="lMY-7G-y9c" firstAttribute="top" secondItem="m2S-Jp-Qdl" secondAttribute="top" constant="20" id="1NJ-cW-7bo"/>
+                            <constraint firstItem="SaO-2D-W74" firstAttribute="top" secondItem="bdC-Dk-fZs" secondAttribute="bottom" constant="12" symbolic="YES" id="6ag-bh-kFi"/>
                             <constraint firstAttribute="trailing" secondItem="lMY-7G-y9c" secondAttribute="trailing" constant="20" id="H11-I3-H8y"/>
+                            <constraint firstItem="bdC-Dk-fZs" firstAttribute="centerX" secondItem="SaO-2D-W74" secondAttribute="centerX" id="IP0-gc-nXe"/>
                             <constraint firstItem="lMY-7G-y9c" firstAttribute="leading" secondItem="m2S-Jp-Qdl" secondAttribute="leading" constant="132" id="Ohp-LY-Dhw"/>
+                            <constraint firstItem="bdC-Dk-fZs" firstAttribute="leading" secondItem="m2S-Jp-Qdl" secondAttribute="leading" constant="20" symbolic="YES" id="Q2R-zr-luI"/>
+                            <constraint firstItem="bdC-Dk-fZs" firstAttribute="top" secondItem="lMY-7G-y9c" secondAttribute="top" id="UVa-bj-BCs"/>
                             <constraint firstAttribute="bottom" secondItem="lMY-7G-y9c" secondAttribute="bottom" constant="20" id="Zf9-Wb-ldP"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="fGenLabel" destination="fUE-Db-na7" id="JGf-75-n46"/>
+                        <outlet property="fPlayButton" destination="bdC-Dk-fZs" id="jqe-dq-PUV"/>
                         <outlet property="fStasisLabel" destination="bXv-DZ-afp" id="1Fn-Rm-b0D"/>
                         <outlet property="lifeView" destination="lMY-7G-y9c" id="omO-cQ-Mpz"/>
                     </connections>

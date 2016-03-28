@@ -22,8 +22,8 @@ class LifeViewController: NSViewController
       super.viewDidLoad()
       
       self.lifeView.fLife = GameOfLife(born: [3.0], staysAlive: [2.0, 3.0],
-                                       initialDensity: 0.2,
-                                       rows: 128, columns: 128 * 2)
+                                       initialDensity: 0.1,
+                                       rows: 30, columns: 30)
       
       self.fGenLabel?.wantsLayer = true
       self.fGenLabel?.layer?.shadowOffset = NSMakeSize(-3, 4)
@@ -54,10 +54,41 @@ class LifeViewController: NSViewController
       }
       else
       {
-         self.Tick()
+         var loc = theEvent.locationInWindow
+         loc = self.lifeView.convertPoint(loc, fromView: nil)
+         if let cellIndex = self.lifeView.indexOfCellContainingPoint(loc)
+         {
+            //!!! Refactor for less distance to action
+            let state = self.lifeView.fLife!.currentWorld[cellIndex]
+            self.lifeView.fLife!.currentWorld[cellIndex] = (state != 1.0 ? 1.0 : 0.0)
+            self.lifeView.redrawCellAtIndex(cellIndex)
+         }
       }
    }
 
+   @IBAction func pausePlay(sender: AnyObject?)
+   {
+      if let timer = fTimer
+      {
+         if (timer.valid)
+         {
+            fPlayButton.title = "Play"
+            timer.invalidate();
+            return // EARLY EXIT
+         }
+      }
+
+      fPlayButton.title = "Pause"
+      self.start()
+   }
+   
+   
+   @IBAction func clear(sender: AnyObject?)
+   {
+      self.lifeView.fLife!.clear()
+      self.lifeView.needsDisplay = true
+   }
+   
    
    @IBAction func seed(sender: AnyObject?)
    {
@@ -75,7 +106,7 @@ class LifeViewController: NSViewController
       fStasisLabel.hidden = true;
  
       fTimer?.invalidate()
-      fTimer = NSTimer.scheduledTimerWithTimeInterval(1.0 / 60.0, target: self,
+      fTimer = NSTimer.scheduledTimerWithTimeInterval(1.0 / 30.0, target: self,
                                                       selector: #selector(Tick),
                                                       userInfo: nil, repeats: true)
    }
@@ -135,6 +166,7 @@ class LifeViewController: NSViewController
    @IBOutlet var lifeView: LifeView!
    @IBOutlet var fGenLabel: NSTextField?
    @IBOutlet var fStasisLabel: NSTextField!
+   @IBOutlet weak var fPlayButton: NSButton!
    
    var fTimer: NSTimer?
    

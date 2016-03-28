@@ -55,7 +55,7 @@ public final class GameOfLife
       #else
          
          // Calculate sums of neighbors by convolution using SIMD.
-         // (Even with copying this was about 4.6x faster on 300x300 grid)
+         // (Even with copying this was almost 5x faster)
          
          // We first must pad the grid to create desired wrapping at grid boundaries.
          // $$$ Can we easily keep the world always padded?
@@ -117,6 +117,12 @@ public final class GameOfLife
       let paddedSize = (rows + 2) * (columns + 2)
       fSums = [Float](count: paddedSize, repeatedValue: 0.0)
       fConvBuffer = [Float](count: paddedSize, repeatedValue: 0.0)
+   }
+   
+   
+   public func clear()
+   {
+      vDSP_vclr(&self.currentWorld.fGrid, 1, vDSP_Length(self.currentWorld.length))
    }
    
    

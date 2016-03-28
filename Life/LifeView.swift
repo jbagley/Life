@@ -10,12 +10,11 @@ import Cocoa
 
 /// TODO Needs to be informed when game world resizes to realloc fCellBounds and fLiveCellCache
 
-public class LifeView : NSView
+final public class LifeView : NSView
 {
    init(frame: NSRect, life: GameOfLife)
    {
       fLife = life
-      fCellImage = nil
       fCellBounds = [NSRect]()
       fCellBounds.reserveCapacity(fLife!.currentWorld.length)
       fLiveCellCache = [CGRect]()
@@ -23,7 +22,7 @@ public class LifeView : NSView
       
       super.init(frame: frame)
       
-      self.CacheCellBounds()
+      self.CalcCellBounds()
    }
    
 
@@ -38,19 +37,35 @@ public class LifeView : NSView
    
    override public func awakeFromNib()
    {
-      self.CacheCellBounds()
+      self.CalcCellBounds()
       
       self.wantsLayer = true
       self.layer?.backgroundColor = fDeadColor
    }
    
    
-   private func CacheCellBounds()
+   public func indexOfCellContainingPoint(loc: NSPoint) -> Int?
    {
-      // Clear image caches
-      fCellImage = nil
-      fBordersImage = nil
-      
+      let cgLoc = NSPointToCGPoint(loc)
+      for (i, b) in fCellBounds.enumerate()
+      {
+         if (CGRectContainsPoint(b, cgLoc))
+         {
+            return i
+         }
+      }
+      return nil
+   }
+   
+   
+   public func redrawCellAtIndex(cellIndex: Int)
+   {
+      self.setNeedsDisplayInRect(NSRectFromCGRect(fCellBounds[cellIndex]))
+   }
+   
+   
+   private func CalcCellBounds()
+   {
       fCellBounds.removeAll()
       
       let border: CGFloat = 2.0
@@ -81,7 +96,7 @@ public class LifeView : NSView
    {
       if (self.inLiveResize)
       {
-         self.CacheCellBounds()
+         self.CalcCellBounds()
       }
 
       let world = self.fLife!.currentWorld
@@ -96,75 +111,31 @@ public class LifeView : NSView
          }
       }
 
-      #if true
-         
-         CGContextSetFillColorWithColor(ctx, fLiveColor)
-         CGContextFillRects(ctx, &fLiveCellCache, fLiveCellCache.count)
-         
-         if (fCellBounds[0].size.width > 8 && fCellBounds[0].size.height > 8)
+      CGContextSetFillColorWithColor(ctx, fLiveColor)
+      CGContextFillRects(ctx, &fLiveCellCache, fLiveCellCache.count)
+      
+      if (fCellBounds[0].size.width > 8 && fCellBounds[0].size.height > 8)
+      {
+         for bounds in fCellBounds
          {
-            for bounds in fCellBounds
-            {
-               CGContextStrokeRect(ctx, CGRectInset(bounds, 1, 1))
-            }
+            CGContextStrokeRect(ctx, CGRectInset(bounds, 1, 1))
          }
-         
-      #else
-
-         let cacheCell = fCellImage ?? CGLayerCreateWithContext(ctx, fCellBounds[0].size, nil)
-         if (fCellImage !== cacheCell)
-         {
-            let cacheCtx = CGLayerGetContext(cacheCell)
-            CGContextSetFillColorWithColor(cacheCtx, fLiveColor)
-            CGContextFillRect(cacheCtx, fCellBounds[0]);
-            fCellImage = cacheCell
-         }
-
-         for rect in fLiveCellCache
-         {
-            CGContextDrawLayerAtPoint(ctx, rect.origin, cacheCell)
-         }
-         
-         if (fCellBounds[0].size.width > 8 && fCellBounds[0].size.height > 8)
-         {
-            let cachedBorders = fBordersImage ?? CGLayerCreateWithContext(ctx, self.frame.size, nil)
-            if (fBordersImage !== cachedBorders)
-            {
-               let cacheCtx = CGLayerGetContext(cachedBorders)
-               for bounds in fCellBounds
-               {
-                  CGContextStrokeRect(cacheCtx, CGRectInset(bounds, 1, 1))
-               }
-               fBordersImage = cachedBorders
-            }
-            
-            CGContextDrawLayerAtPoint(ctx, CGPointZero, cachedBorders)
-         }
-         
-      #endif
+      }
    }
-
    
-   override public func viewDidEndLiveResize()
-   {
-      self.CacheCellBounds()
-      self.needsDisplay = true
-   }
    
    override public var frame: NSRect
    {
-      set { super.frame = newValue; self.CacheCellBounds() }
+      set { super.frame = newValue; self.CalcCellBounds() }
       get { return super.frame }
    }
    
+   
    var fCellBounds: [CGRect]
    var fLiveCellCache: [CGRect] // not always valid, kept to prevent allocation in drawLayer
-   
-   var fCellImage: CGLayer?
-   var fBordersImage: CGLayer?
-   var fLife: GameOfLife? = nil
 
+   var fLife: GameOfLife? = nil
    
-   @IBOutlet var fLiveColor: CGColor! = NSColor.brownColor().CGColor
-   @IBOutlet var fDeadColor: CGColor! = NSColor.cyanColor().CGColor
+   @IBOutlet var fLiveColor: CGColor! = NSColor.whiteColor().CGColor
+   @IBOutlet var fDeadColor: CGColor! = NSColor.blackColor().CGColor
 }
