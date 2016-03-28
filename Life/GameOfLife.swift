@@ -47,59 +47,49 @@ public final class GameOfLife
       let nextIndex = (fCurrent + 1) % fWorlds.count
       let next = fWorlds[nextIndex]
 
-      #if true
+      #if false
          
          // Slower, non-vectorized version
-         current.ProcessCells
-         {
-            let currentState = current[$0, $1]
-            var sum = -currentState  // current is included in neighbor's array
-            for v in $2.fGrid
-            {
-               sum += v
-            }
-            next[$0, $1] = self.ApplyRules(currentState, neighborCount: sum)
-         }
+         current.ProcessCells { next[$0, $1] = self.NextState(current[$0, $1], neighborCount: $2) }
          
       #else
          
-         // Calculate sums of neighbors by convolution using SIMD. (Even with copying this was about 4.6x faster on 300x300 grid)
+         // Calculate sums of neighbors by convolution using SIMD.
+         // (Even with copying this was about 4.6x faster on 300x300 grid)
          
          // We first must pad the grid to create desired wrapping at grid boundaries.
-         // $$$ Is this faster? Can we easily keep the world always padded?
-         vDSP_vclr(&fConvBuffer, 1, vDSP_Length(fConvBuffer.count))
+         // $$$ Can we easily keep the world always padded?
          
          let rowLength = current.fCols
-         let paddedRowLength = rowLength + 2
+         let paddedRowLength = rowLength + 2 // row length of fConvBuffer
          
          var src = UnsafePointer<Float>(current.fGrid)
-         var dest = UnsafeMutablePointer<Float>(fConvBuffer) + 1 // start dest aligned with where src will be copied to
-         
-         // cblas_scopy is supposedly even faster than memcpy
-         // Copy last row to first in padded
-         cblas_scopy(Int32(rowLength), src + rowLength * (current.fRows - 1), 1, dest, 1)
-         
-         // Copy first row to last in padded
-         cblas_scopy(Int32(rowLength), src, 1, dest + paddedRowLength * current.fRows, 1)
-         
-         // Skip padding row to align with first grid row
-         dest += paddedRowLength
-         
+         var dest = UnsafeMutablePointer<Float>(fConvBuffer) + paddedRowLength + 1
          for _ in 0..<current.fRows
          {
-            // Wrap values to padding columns.
-            // $$$ Does this blow cache coherency?
-            (dest - 1).memory = (src + rowLength - 1).memory
-            (dest + rowLength).memory = src.memory
-            
             cblas_scopy(Int32(rowLength), src, 1, dest, 1)
-            
             src += rowLength
             dest += paddedRowLength
          }
          
-         vDSP_vclr(&fSums, 1, vDSP_Length(fSums.count))
-         vDSP_f3x3(&fConvBuffer, vDSP_Length(current.fRows + 2), vDSP_Length(paddedRowLength),
+         // Wrap values into padding of input which gives wrapping behavior when
+         // convolving.
+         let padRows = Int32(current.fRows + 2)
+         
+         // Wrap first and last rows
+         cblas_scopy(Int32(paddedRowLength), &fConvBuffer + (padRows - 2) * paddedRowLength, 1,
+                     &fConvBuffer, 1)
+         cblas_scopy(Int32(paddedRowLength), &fConvBuffer + paddedRowLength, 1,
+                     &fConvBuffer + (padRows - 1) * paddedRowLength, 1)
+         
+         // Wrap first and last columns, jumping ahead by one row at a time.
+         cblas_scopy(padRows, &fConvBuffer + paddedRowLength - 2, Int32(paddedRowLength),
+                     &fConvBuffer, Int32(paddedRowLength))
+         cblas_scopy(padRows, &fConvBuffer + 1, Int32(paddedRowLength),
+                     &fConvBuffer + paddedRowLength - 1, Int32(paddedRowLength))
+         
+         // Count neighbors.
+         vDSP_f3x3(&fConvBuffer, vDSP_Length(padRows), vDSP_Length(paddedRowLength),
                    &fSumKernel, &fSums)
          
          // Copy back to world grid
@@ -111,11 +101,11 @@ public final class GameOfLife
             src += paddedRowLength
             dest += rowLength
          }
-    
+
          self.ApplyRulesToWorld(current, out: next)
          
       #endif
-      
+
       fCurrent = nextIndex
    }
    
@@ -149,30 +139,21 @@ public final class GameOfLife
    
    private func ApplyRulesToWorld(input: World, out: World)
    {
-      var i = 1
+      let padCols = input.fCols + 2
+      
       for r in 0..<input.fRows
       {
          for c in 0..<input.fCols
          {
-            let sum: Float = fSums[i]; i += 1            // ++ operator going away in Swift 3
-            if (fBornRule.contains(sum))
-            {
-               out[r, c] = 1.0
-            }
-            else if (fStaysAliveRule.contains(sum))
-            {
-               out[r, c] = input[r, c]
-            }
-            else
-            {
-               out[r, c] = 0.0
-            }
+            // fSums is size of padded matrix used for convolution. Skip first 
+            // row and first cell in second row.
+            let pi = (r + 1) * padCols + c + 1
+            out[r, c] = self.NextState(input[r, c], neighborCount: fSums[pi])
          }
-         i += 2 // skip padding
       }
    }
    
-   private func ApplyRules(current: Float, neighborCount: Float) -> Float
+   private func NextState(current: Float, neighborCount: Float) -> Float
    {
       var newVal: Float = 0.0
       
@@ -198,7 +179,9 @@ public final class GameOfLife
    var fBornRule: [Float]
    var fStaysAliveRule: [Float]
    
-   var fSumKernel: [Float] = [1.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0]
+   var fSumKernel: [Float] = [1, 1, 1,
+                              1, 0, 1,
+                              1, 1, 1]
    var fSums: [Float]
    var fConvBuffer: [Float]
    

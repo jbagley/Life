@@ -23,7 +23,7 @@ class LifeViewController: NSViewController
       
       self.lifeView.fLife = GameOfLife(born: [3.0], staysAlive: [2.0, 3.0],
                                        initialDensity: 0.2,
-                                       rows: 100, columns: 100)
+                                       rows: 128, columns: 128 * 2)
       
       self.fGenLabel?.wantsLayer = true
       self.fGenLabel?.layer?.shadowOffset = NSMakeSize(-3, 4)
@@ -73,8 +73,9 @@ class LifeViewController: NSViewController
    {
       fGenLabel?.hidden = false;
       fStasisLabel.hidden = true;
-      // 60 fps
-      fTimer = NSTimer.scheduledTimerWithTimeInterval(0.0167, target: self,
+ 
+      fTimer?.invalidate()
+      fTimer = NSTimer.scheduledTimerWithTimeInterval(1.0 / 60.0, target: self,
                                                       selector: #selector(Tick),
                                                       userInfo: nil, repeats: true)
    }
@@ -82,7 +83,7 @@ class LifeViewController: NSViewController
    
    func stop()
    {
-      fTimer.invalidate()
+      fTimer?.invalidate()
    }
    
    
@@ -107,7 +108,7 @@ class LifeViewController: NSViewController
       }
       
       fTickTiming.append(ended - started)
-      if (0 == fTickTiming.count % 100)
+      if (100 == fTickTiming.count)
       {
          var sum: NSTimeInterval = 0
          for delta in fTickTiming
@@ -135,7 +136,7 @@ class LifeViewController: NSViewController
    @IBOutlet var fGenLabel: NSTextField?
    @IBOutlet var fStasisLabel: NSTextField!
    
-   var fTimer = NSTimer()
+   var fTimer: NSTimer?
    
    var fTickTiming = [NSTimeInterval]()
 }

@@ -3,6 +3,7 @@
     <dependencies>
         <deployment identifier="macosx"/>
         <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="10116"/>
+        <capability name="stacking Non-gravity area distributions on NSStackView" minToolsVersion="7.0" minSystemVersion="10.11"/>
     </dependencies>
     <scenes>
         <!--Application-->
@@ -681,10 +682,44 @@
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
                             <customView translatesAutoresizingMaskIntoConstraints="NO" id="lMY-7G-y9c" customClass="LifeView" customModule="Life" customModuleProvider="target">
-                                <rect key="frame" x="0.0" y="0.0" width="480" height="270"/>
+                                <rect key="frame" x="132" y="20" width="328" height="230"/>
                                 <subviews>
+                                    <stackView distribution="fill" orientation="vertical" alignment="leading" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Hwd-JR-4TP">
+                                        <rect key="frame" x="33" y="97" width="262" height="36"/>
+                                        <subviews>
+                                            <stackView distribution="fill" orientation="vertical" alignment="leading" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wZn-Jx-zh5">
+                                                <rect key="frame" x="0.0" y="0.0" width="262" height="36"/>
+                                                <subviews>
+                                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="bXv-DZ-afp">
+                                                        <rect key="frame" x="-2" y="0.0" width="266" height="36"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="262" id="4Bb-h7-IMY"/>
+                                                            <constraint firstAttribute="height" constant="36" id="Vzx-zj-pTV"/>
+                                                        </constraints>
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingHead" refusesFirstResponder="YES" allowsUndo="NO" sendsActionOnEndEditing="YES" alignment="center" title="Reached Stasis" id="ikf-0Z-CEv">
+                                                            <font key="font" size="24" name="Bauhaus93"/>
+                                                            <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                        </textFieldCell>
+                                                    </textField>
+                                                </subviews>
+                                                <visibilityPriorities>
+                                                    <integer value="1000"/>
+                                                </visibilityPriorities>
+                                                <customSpacing>
+                                                    <real value="3.4028234663852886e+38"/>
+                                                </customSpacing>
+                                            </stackView>
+                                        </subviews>
+                                        <visibilityPriorities>
+                                            <integer value="1000"/>
+                                        </visibilityPriorities>
+                                        <customSpacing>
+                                            <real value="3.4028234663852886e+38"/>
+                                        </customSpacing>
+                                    </stackView>
                                     <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="fUE-Db-na7">
-                                        <rect key="frame" x="18" y="214" width="101" height="36"/>
+                                        <rect key="frame" x="8" y="185" width="101" height="36"/>
                                         <constraints>
                                             <constraint firstAttribute="width" constant="97" id="0P5-in-RJm"/>
                                             <constraint firstAttribute="height" constant="36" id="vIR-sT-lRy"/>
@@ -697,30 +732,18 @@
                                     </textField>
                                 </subviews>
                                 <constraints>
-                                    <constraint firstItem="fUE-Db-na7" firstAttribute="top" secondItem="lMY-7G-y9c" secondAttribute="top" constant="20" symbolic="YES" id="8K4-12-YqG"/>
-                                    <constraint firstItem="fUE-Db-na7" firstAttribute="leading" secondItem="lMY-7G-y9c" secondAttribute="leading" constant="20" symbolic="YES" id="svh-GU-20t"/>
+                                    <constraint firstItem="fUE-Db-na7" firstAttribute="top" secondItem="lMY-7G-y9c" secondAttribute="top" constant="9" id="8K4-12-YqG"/>
+                                    <constraint firstItem="Hwd-JR-4TP" firstAttribute="centerX" secondItem="lMY-7G-y9c" secondAttribute="centerX" id="M3q-oY-l12"/>
+                                    <constraint firstItem="Hwd-JR-4TP" firstAttribute="centerY" secondItem="lMY-7G-y9c" secondAttribute="centerY" id="fAf-5X-DHx"/>
+                                    <constraint firstItem="fUE-Db-na7" firstAttribute="leading" secondItem="lMY-7G-y9c" secondAttribute="leading" constant="10" id="svh-GU-20t"/>
                                 </constraints>
                             </customView>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="bXv-DZ-afp">
-                                <rect key="frame" x="107" y="113" width="266" height="36"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="262" id="4Bb-h7-IMY"/>
-                                    <constraint firstAttribute="height" constant="36" id="Vzx-zj-pTV"/>
-                                </constraints>
-                                <textFieldCell key="cell" lineBreakMode="truncatingHead" refusesFirstResponder="YES" allowsUndo="NO" sendsActionOnEndEditing="YES" alignment="center" title="Reached Stasis" id="ikf-0Z-CEv">
-                                    <font key="font" size="24" name="Bauhaus93"/>
-                                    <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
-                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
-                                </textFieldCell>
-                            </textField>
                         </subviews>
                         <constraints>
-                            <constraint firstItem="bXv-DZ-afp" firstAttribute="centerY" secondItem="m2S-Jp-Qdl" secondAttribute="centerY" constant="4" id="0bL-s2-iIy"/>
-                            <constraint firstItem="lMY-7G-y9c" firstAttribute="top" secondItem="m2S-Jp-Qdl" secondAttribute="top" id="1NJ-cW-7bo"/>
-                            <constraint firstItem="bXv-DZ-afp" firstAttribute="centerX" secondItem="m2S-Jp-Qdl" secondAttribute="centerX" id="8ah-O4-3IN"/>
-                            <constraint firstItem="lMY-7G-y9c" firstAttribute="leading" secondItem="m2S-Jp-Qdl" secondAttribute="leading" id="Ohp-LY-Dhw"/>
-                            <constraint firstItem="lMY-7G-y9c" firstAttribute="centerY" secondItem="bXv-DZ-afp" secondAttribute="centerY" constant="-4" id="Q1b-5j-0YS"/>
-                            <constraint firstItem="lMY-7G-y9c" firstAttribute="centerX" secondItem="bXv-DZ-afp" secondAttribute="centerX" id="mAp-az-3ZE"/>
+                            <constraint firstItem="lMY-7G-y9c" firstAttribute="top" secondItem="m2S-Jp-Qdl" secondAttribute="top" constant="20" id="1NJ-cW-7bo"/>
+                            <constraint firstAttribute="trailing" secondItem="lMY-7G-y9c" secondAttribute="trailing" constant="20" id="H11-I3-H8y"/>
+                            <constraint firstItem="lMY-7G-y9c" firstAttribute="leading" secondItem="m2S-Jp-Qdl" secondAttribute="leading" constant="132" id="Ohp-LY-Dhw"/>
+                            <constraint firstAttribute="bottom" secondItem="lMY-7G-y9c" secondAttribute="bottom" constant="20" id="Zf9-Wb-ldP"/>
                         </constraints>
                     </view>
                     <connections>

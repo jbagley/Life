@@ -15,6 +15,7 @@ public class LifeView : NSView
    init(frame: NSRect, life: GameOfLife)
    {
       fLife = life
+      fCellImage = nil
       fCellBounds = [NSRect]()
       fCellBounds.reserveCapacity(fLife!.currentWorld.length)
       fLiveCellCache = [CGRect]()
@@ -46,21 +47,24 @@ public class LifeView : NSView
    
    private func CacheCellBounds()
    {
+      // Clear image caches
+      fCellImage = nil
+      fBordersImage = nil
+      
       fCellBounds.removeAll()
       
-      let border: CGFloat = 1.0
-
-      let cellWidth = self.frame.size.width / CGFloat(
-         fLife!.width)
-      let cellHeight = self.frame.size.height / CGFloat(fLife!.height)
+      let border: CGFloat = 2.0
       
-      var cellBounds = NSMakeRect(border, border, cellWidth - border, cellHeight - border)
+      let cellWidth = max(self.frame.size.width / CGFloat(fLife!.width), 1)
+      let cellHeight = max(self.frame.size.height / CGFloat(fLife!.height), 1)
+      
+      var cellBounds = CGRectMake(border, border, cellWidth - border, cellHeight - border)
       
       for r in 0..<fLife!.height
       {
          for c in 0..<fLife!.width
          {
-            cellBounds.origin = NSMakePoint(CGFloat(c) * cellWidth + border, CGFloat(r) * cellHeight + border)
+            cellBounds.origin = CGPointMake(CGFloat(c) * cellWidth + border, CGFloat(r) * cellHeight + border)
             fCellBounds.append(cellBounds);
          }
       }
@@ -72,50 +76,72 @@ public class LifeView : NSView
       super.drawRect(dirtyRect)
    }
    
-   /// TODO This spends most of its time in fillrect. Try using a CGLayer to draw the live cells
+   
    override public func drawLayer(layer: CALayer, inContext ctx: CGContext)
    {
       if (self.inLiveResize)
       {
          self.CacheCellBounds()
       }
-      
-      CGContextSetAllowsAntialiasing(ctx, true)
-      CGContextSetFillColorWithColor(ctx, fLiveColor)
-      
+
       let world = self.fLife!.currentWorld
       
-      // Cache live cell bounds, dead cells are background color.
+      // Cache live cell bounds, dead cells are background color
       fLiveCellCache.removeAll()
       for (index, val) in world.fGrid.enumerate()
       {
          if (1.0 == val)
          {
-            fLiveCellCache.append(NSRectToCGRect(fCellBounds[index]))
+            fLiveCellCache.append(fCellBounds[index])
          }
       }
-      
-      if (fCellBounds[0].size.width <= 8 || fCellBounds[0].size.height <= 8)
-      {
-         for cellBounds in fLiveCellCache
-         {
-            CGContextFillRect(ctx, cellBounds)
-         }
-      }
-      else // Draw border with cell
-      {
-         CGContextSetStrokeColorWithColor(ctx, NSColor.blackColor().CGColor)
+
+      #if true
          
-         for cellBounds in fLiveCellCache
+         CGContextSetFillColorWithColor(ctx, fLiveColor)
+         CGContextFillRects(ctx, &fLiveCellCache, fLiveCellCache.count)
+         
+         if (fCellBounds[0].size.width > 8 && fCellBounds[0].size.height > 8)
          {
-            CGContextFillRect(ctx, cellBounds)
+            for bounds in fCellBounds
+            {
+               CGContextStrokeRect(ctx, CGRectInset(bounds, 1, 1))
+            }
          }
          
-         for cellBounds in fCellBounds
+      #else
+
+         let cacheCell = fCellImage ?? CGLayerCreateWithContext(ctx, fCellBounds[0].size, nil)
+         if (fCellImage !== cacheCell)
          {
-            CGContextStrokeRect(ctx, CGRectInset(cellBounds, 1.0, 1.0))
+            let cacheCtx = CGLayerGetContext(cacheCell)
+            CGContextSetFillColorWithColor(cacheCtx, fLiveColor)
+            CGContextFillRect(cacheCtx, fCellBounds[0]);
+            fCellImage = cacheCell
          }
-      }
+
+         for rect in fLiveCellCache
+         {
+            CGContextDrawLayerAtPoint(ctx, rect.origin, cacheCell)
+         }
+         
+         if (fCellBounds[0].size.width > 8 && fCellBounds[0].size.height > 8)
+         {
+            let cachedBorders = fBordersImage ?? CGLayerCreateWithContext(ctx, self.frame.size, nil)
+            if (fBordersImage !== cachedBorders)
+            {
+               let cacheCtx = CGLayerGetContext(cachedBorders)
+               for bounds in fCellBounds
+               {
+                  CGContextStrokeRect(cacheCtx, CGRectInset(bounds, 1, 1))
+               }
+               fBordersImage = cachedBorders
+            }
+            
+            CGContextDrawLayerAtPoint(ctx, CGPointZero, cachedBorders)
+         }
+         
+      #endif
    }
 
    
@@ -131,11 +157,14 @@ public class LifeView : NSView
       get { return super.frame }
    }
    
-   var fCellBounds: [NSRect]
-   var fLiveCellCache: [CGRect]
+   var fCellBounds: [CGRect]
+   var fLiveCellCache: [CGRect] // not always valid, kept to prevent allocation in drawLayer
    
+   var fCellImage: CGLayer?
+   var fBordersImage: CGLayer?
    var fLife: GameOfLife? = nil
+
    
-   @IBOutlet var fLiveColor: CGColor! = NSColor.greenColor().CGColor
+   @IBOutlet var fLiveColor: CGColor! = NSColor.brownColor().CGColor
    @IBOutlet var fDeadColor: CGColor! = NSColor.cyanColor().CGColor
 }
