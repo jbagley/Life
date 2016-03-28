@@ -116,9 +116,10 @@ final public class LifeView : NSView
       
       if (fCellBounds[0].size.width > 8 && fCellBounds[0].size.height > 8)
       {
+         CGContextSetStrokeColorWithColor(ctx, NSColor.grayColor().CGColor)
          for bounds in fCellBounds
          {
-            CGContextStrokeRect(ctx, CGRectInset(bounds, 1, 1))
+            CGContextStrokeRect(ctx, bounds)
          }
       }
    }
@@ -126,8 +127,7 @@ final public class LifeView : NSView
    
    override public var frame: NSRect
    {
-      set { super.frame = newValue; self.CalcCellBounds() }
-      get { return super.frame }
+      didSet { self.CalcCellBounds() }
    }
    
    

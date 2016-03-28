@@ -13,8 +13,8 @@ public final class World : Matrix
 {
    override init(rows: Int, cols: Int)
    {
-      assert(rows > 2, "World must have more than two rows.")
-      assert(cols > 2, "World must have more than two columns.")
+      //assert(rows > 2, "World must have more than two rows.")
+      //assert(cols > 2, "World must have more than two columns.")
       
       super.init(rows: rows, cols: cols)
    }

@@ -23,15 +23,15 @@ class LifeViewController: NSViewController
       
       self.lifeView.fLife = GameOfLife(born: [3.0], staysAlive: [2.0, 3.0],
                                        initialDensity: 0.1,
-                                       rows: 30, columns: 30)
+                                       rows: 64, columns: 64)
       
       self.fGenLabel?.wantsLayer = true
-      self.fGenLabel?.layer?.shadowOffset = NSMakeSize(-3, 4)
-      self.fGenLabel?.layer?.shadowOpacity = 0.4
+      /*self.fGenLabel?.layer?.shadowOffset = NSMakeSize(-3, 4)
+      self.fGenLabel?.layer?.shadowOpacity = 0.4*/
       
       self.fStasisLabel?.wantsLayer = true
-      self.fStasisLabel?.layer?.shadowOffset = NSMakeSize(-3, 4)
-      self.fStasisLabel?.layer?.shadowOpacity = 0.5
+      /*self.fStasisLabel?.layer?.shadowOffset = NSMakeSize(-3, 4)
+      self.fStasisLabel?.layer?.shadowOpacity = 0.5*/
       
       fGeneration = 1
       self.start()
@@ -48,38 +48,43 @@ class LifeViewController: NSViewController
    
    override func mouseUp(theEvent: NSEvent)
    {
-      if (self.lifeView.fLife!.reachedStasis())
+      /*if (self.lifeView.fLife!.reachedStasis())
       {
          self.seed(self)
       }
       else
-      {
+      {*/
          var loc = theEvent.locationInWindow
          loc = self.lifeView.convertPoint(loc, fromView: nil)
          if let cellIndex = self.lifeView.indexOfCellContainingPoint(loc)
          {
-            //!!! Refactor for less distance to action
+            //!!! Refactor for less 'distance' to action
             let state = self.lifeView.fLife!.currentWorld[cellIndex]
             self.lifeView.fLife!.currentWorld[cellIndex] = (state != 1.0 ? 1.0 : 0.0)
             self.lifeView.redrawCellAtIndex(cellIndex)
          }
-      }
+      //}
    }
 
+   
    @IBAction func pausePlay(sender: AnyObject?)
    {
       if let timer = fTimer
       {
          if (timer.valid)
          {
-            fPlayButton.title = "Play"
-            timer.invalidate();
+            self.stop()
             return // EARLY EXIT
          }
       }
 
-      fPlayButton.title = "Pause"
       self.start()
+   }
+   
+   @IBAction func step(sender: AnyObject?)
+   {
+      self.lifeView.fLife!.tick()
+      self.lifeView.needsDisplay = true
    }
    
    
@@ -102,6 +107,8 @@ class LifeViewController: NSViewController
    
    func start()
    {
+      fPlayButton.title = "Pause"
+      
       fGenLabel?.hidden = false;
       fStasisLabel.hidden = true;
  
@@ -114,6 +121,7 @@ class LifeViewController: NSViewController
    
    func stop()
    {
+      fPlayButton.title = "Play"
       fTimer?.invalidate()
    }
    

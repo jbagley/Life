@@ -29,6 +29,12 @@
                                                 <action selector="seed:" target="Ady-hI-5gd" id="KjS-1a-TFx"/>
                                             </connections>
                                         </menuItem>
+                                        <menuItem title="Step" keyEquivalent=" " id="byw-0V-5Oo">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="step:" target="Ady-hI-5gd" id="tJg-P2-MYD"/>
+                                            </connections>
+                                        </menuItem>
                                         <menuItem isSeparatorItem="YES" id="VOq-y0-SEH"/>
                                         <menuItem title="Preferences…" keyEquivalent="," id="BOF-NM-1cW"/>
                                         <menuItem isSeparatorItem="YES" id="wFC-TO-SCJ"/>
