@@ -48,7 +48,14 @@ class LifeViewController: NSViewController
    
    override func mouseUp(theEvent: NSEvent)
    {
-      /*if (self.lifeView.fLife!.reachedStasis())
+      guard
+         let life = self.lifeView.fLife
+      else
+      {
+         return;
+      }
+      
+      /*if (life.reachedStasis())
       {
          self.seed(self)
       }
@@ -59,8 +66,8 @@ class LifeViewController: NSViewController
          if let cellIndex = self.lifeView.indexOfCellContainingPoint(loc)
          {
             //!!! Refactor for less 'distance' to action
-            let state = self.lifeView.fLife!.currentWorld[cellIndex]
-            self.lifeView.fLife!.currentWorld[cellIndex] = (state != 1.0 ? 1.0 : 0.0)
+            let state = life.currentWorld[cellIndex]
+            life.currentWorld[cellIndex] = (state != 1.0 ? 1.0 : 0.0)
             self.lifeView.redrawCellAtIndex(cellIndex)
          }
       //}
@@ -83,25 +90,34 @@ class LifeViewController: NSViewController
    
    @IBAction func step(sender: AnyObject?)
    {
-      self.lifeView.fLife!.tick()
-      self.lifeView.needsDisplay = true
+      if let life = self.lifeView.fLife
+      {
+         life.tick()
+         self.lifeView.needsDisplay = true
+      }
    }
    
    
    @IBAction func clear(sender: AnyObject?)
    {
-      self.lifeView.fLife!.clear()
-      self.lifeView.needsDisplay = true
+      if let life = self.lifeView.fLife
+      {
+         life.clear()
+         self.lifeView.needsDisplay = true
+      }
    }
    
    
    @IBAction func seed(sender: AnyObject?)
    {
-      self.lifeView.fLife!.currentWorld.Seed()
-      self.lifeView.needsDisplay = true
-      fGeneration = 1
+      if let life = self.lifeView.fLife
+      {
+         life.currentWorld.Seed()
+         self.lifeView.needsDisplay = true
+         fGeneration = 1
       
-      self.start()
+         self.start()
+      }
    }
    
    
@@ -128,13 +144,20 @@ class LifeViewController: NSViewController
    
    func Tick()
    {
-      let started = NSDate().timeIntervalSince1970
+      guard
+         let life = self.lifeView.fLife
+      else
+      {
+         return;
+      }
       
-      self.lifeView.fLife!.tick()
+      let started = NSDate().timeIntervalSince1970
+
+      life.tick()
       
       let ended = NSDate().timeIntervalSince1970
 
-      if (self.lifeView.fLife!.reachedStasis())
+      if (life.reachedStasis())
       {
          fStasisLabel.stringValue = "Reached Stasis: \(fGeneration)"
          fStasisLabel.hidden = false;

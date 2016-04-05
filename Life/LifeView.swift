@@ -66,23 +66,30 @@ final public class LifeView : NSView
    
    private func CalcCellBounds()
    {
+      guard let life = fLife
+      else
+      {
+         return;
+      }
+      
       fCellBounds.removeAll()
       
       let border: CGFloat = 2.0
-      
-      let cellWidth = max(self.frame.size.width / CGFloat(fLife!.width), 1)
-      let cellHeight = max(self.frame.size.height / CGFloat(fLife!.height), 1)
+ 
+      let cellWidth = max(self.frame.size.width / CGFloat(life.width), 1)
+      let cellHeight = max(self.frame.size.height / CGFloat(life.height), 1)
       
       var cellBounds = CGRectMake(border, border, cellWidth - border, cellHeight - border)
       
-      for r in 0..<fLife!.height
+      for r in 0..<life.height
       {
-         for c in 0..<fLife!.width
+         for c in 0..<life.width
          {
             cellBounds.origin = CGPointMake(CGFloat(c) * cellWidth + border, CGFloat(r) * cellHeight + border)
             fCellBounds.append(cellBounds);
          }
       }
+         
    }
    
    
