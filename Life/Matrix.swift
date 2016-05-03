@@ -9,7 +9,7 @@
 import Foundation
 
 /**
- * An NxM matrix of single precision floating point values.
+ * An NxM matrix of floating point values.
  *
  * Values are stored in an array, accessible as fGrid.
  */

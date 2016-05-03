@@ -40,7 +40,7 @@
 /* Begin PBXFileReference section */
 		963E98901CA0CD7F00299B80 /* Life.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Life.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		963E98931CA0CD7F00299B80 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		963E98951CA0CD7F00299B80 /* LifeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeViewController.swift; sourceTree = "<group>"; };
+		963E98951CA0CD7F00299B80 /* LifeViewController.swift */ = {isa = PBXFileReference; indentWidth = 3; lastKnownFileType = sourcecode.swift; path = LifeViewController.swift; sourceTree = "<group>"; tabWidth = 3; usesTabs = 0; };
 		963E98971CA0CD7F00299B80 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		963E989A1CA0CD8000299B80 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		963E989C1CA0CD8000299B80 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -90,7 +90,10 @@
 				963E98AF1CA0CD8000299B80 /* LifeUITests */,
 				963E98911CA0CD7F00299B80 /* Products */,
 			);
+			indentWidth = 3;
 			sourceTree = "<group>";
+			tabWidth = 3;
+			usesTabs = 0;
 		};
 		963E98911CA0CD7F00299B80 /* Products */ = {
 			isa = PBXGroup;

@@ -34,6 +34,9 @@ class LifeViewController: NSViewController
       self.fStasisLabel?.layer?.shadowOpacity = 0.5*/
       
       fGeneration = 1
+      
+      fFpsLabel?.floatValue = 0;
+      
       self.start()
    }
 
@@ -187,6 +190,11 @@ class LifeViewController: NSViewController
          
          // This has a side effect of setting the fGen label text
          self.fGeneration += 1
+         
+         if (self.lifeView.secondsPerFrame.isNormal)
+         {
+            self.fFpsLabel?.intValue = Int32(1.0 / self.lifeView.secondsPerFrame);
+         }
       }
    }
 
@@ -198,6 +206,7 @@ class LifeViewController: NSViewController
    @IBOutlet var fGenLabel: NSTextField?
    @IBOutlet var fStasisLabel: NSTextField!
    @IBOutlet weak var fPlayButton: NSButton!
+   @IBOutlet var fFpsLabel: NSTextField?
    
    var fTimer: NSTimer?
    
