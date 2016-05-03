@@ -9,7 +9,7 @@
 import Foundation
 
 
-/*final*/ public class World : Matrix
+final public class World : Matrix
 {
    override init(rows: Int, cols: Int)
    {

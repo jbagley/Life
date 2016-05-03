@@ -14,7 +14,7 @@ let kDefaultWidth = 10
 let kDefaultHeight = 10
 
 
-/*final*/ public class GameOfLife
+final public class GameOfLife
 {
    public convenience init()
    {

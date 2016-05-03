@@ -39,7 +39,7 @@ public class Matrix
       set { fGrid[index] = newValue }
    }
    
-   /*final*/ func forEach(body: (value: Float) -> Void)
+   final func forEach(body: (value: Float) -> Void)
    {
       fGrid.forEach(body)
    }
