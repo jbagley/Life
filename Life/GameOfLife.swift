@@ -14,7 +14,7 @@ let kDefaultWidth = 10
 let kDefaultHeight = 10
 
 
-public final class GameOfLife
+/*final*/ public class GameOfLife
 {
    public convenience init()
    {
@@ -47,7 +47,7 @@ public final class GameOfLife
       let nextIndex = (fCurrent + 1) % fWorlds.count
       let next = fWorlds[nextIndex]
 
-      #if false
+      #if true
          
          // Slower, non-vectorized version
          current.ProcessCells { next[$0, $1] = self.NextState(current[$0, $1], neighborCount: $2) }

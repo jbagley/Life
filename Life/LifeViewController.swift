@@ -24,7 +24,7 @@ class LifeViewController: NSViewController
       
       self.lifeView.fLife = GameOfLife(born: [3.0], staysAlive: [2.0, 3.0],
                                        initialDensity: 0.1,
-                                       rows: 64, columns: 64)
+                                       rows: 128, columns: 128)
       
       self.fGenLabel?.wantsLayer = true
       /*self.fGenLabel?.layer?.shadowOffset = NSMakeSize(-3, 4)

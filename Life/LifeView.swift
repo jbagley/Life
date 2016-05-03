@@ -10,7 +10,7 @@ import Cocoa
 
 /// TODO Needs to be informed when game world resizes to realloc fCellBounds and fLiveCellCache
 
-final public class LifeView : NSView
+/*final*/ public class LifeView : NSView
 {
    init(frame: NSRect, life: GameOfLife)
    {
