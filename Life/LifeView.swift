@@ -101,8 +101,6 @@ final public class LifeView : NSView
    
    override public func drawLayer(layer: CALayer, inContext ctx: CGContext)
    {
-      let start = NSDate().timeIntervalSince1970
-      
       if (self.inLiveResize)
       {
          self.CalcCellBounds()
@@ -131,23 +129,16 @@ final public class LifeView : NSView
             CGContextStrokeRect(ctx, bounds)
          }
       }
-      
-      let end = NSDate().timeIntervalSince1970
-      fSecondsPerFrame = fSmoothingWeight * fSecondsPerFrame + (1.0 - fSmoothingWeight) * Float(end - start);
    }
    
    
    override public var frame: NSRect { didSet { self.CalcCellBounds() } }
-   
-   public var secondsPerFrame: Float { get { return fSecondsPerFrame; } }
-   
+
    
    var fCellBounds: [CGRect]
    var fLiveCellCache: [CGRect] // not always valid, kept to prevent allocation in drawLayer
 
    var fLife: GameOfLife? = nil
-   var fSecondsPerFrame : Float = 0.0
-   let fSmoothingWeight : Float = 0.9
    
    @IBOutlet var fLiveColor: CGColor! = NSColor.whiteColor().CGColor
    @IBOutlet var fDeadColor: CGColor! = NSColor.blackColor().CGColor

@@ -14,6 +14,7 @@ class LifeViewController: NSViewController
    {
       lifeView = nil
       fGeneration = 1
+      fTickTiming = 1000.0;
       super.init(coder: coder)
    }
    
@@ -151,6 +152,7 @@ class LifeViewController: NSViewController
          let life = self.lifeView.fLife
       else
       {
+         // No life view.
          return;
       }
       
@@ -159,6 +161,7 @@ class LifeViewController: NSViewController
       life.tick()
       
       let ended = NSDate().timeIntervalSince1970
+      fTickTiming = 0.09 * fTickTiming + 0.91 * (ended - started)
 
       if (life.reachedStasis())
       {
@@ -172,18 +175,6 @@ class LifeViewController: NSViewController
          return;
       }
       
-      fTickTiming.append(ended - started)
-      if (100 == fTickTiming.count)
-      {
-         var sum: NSTimeInterval = 0
-         for delta in fTickTiming
-         {
-            sum += delta
-         }
-         print("Avg tick time in 100 generations \(sum / Double(fTickTiming.count))")
-         fTickTiming.removeAll()
-      }
-      
       dispatch_after(DISPATCH_TIME_NOW, dispatch_get_main_queue())
       { () -> Void in
          self.lifeView.needsDisplay = true
@@ -191,9 +182,9 @@ class LifeViewController: NSViewController
          // This has a side effect of setting the fGen label text
          self.fGeneration += 1
          
-         if (self.lifeView.secondsPerFrame.isNormal)
+         if (self.fTickTiming.isNormal)
          {
-            self.fFpsLabel?.intValue = Int32(1.0 / self.lifeView.secondsPerFrame);
+            self.fFpsLabel?.intValue = Int32(1.0 / self.fTickTiming);
          }
       }
    }
@@ -210,6 +201,6 @@ class LifeViewController: NSViewController
    
    var fTimer: NSTimer?
    
-   var fTickTiming = [NSTimeInterval]()
+   var fTickTiming: NSTimeInterval;
 }
 
