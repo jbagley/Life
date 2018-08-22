@@ -27,13 +27,20 @@ import Foundation
    }
    
    
-   func Seed(density: Float = 0.2)
+   func Seed(density: Float)
    {
-      fGrid = fGrid.map { _ in return self.RandomLiveOrDie(density) }
+      fDensity = density;
+      fGrid = fGrid.map { _ in return self.RandomLiveOrDie(density: density) }
    }
    
    
-   func Row(r: Int) -> ArraySlice<Float>
+   func Seed()
+   {
+      self.Seed(density: fDensity)
+   }
+   
+   
+   func Row(_ r: Int) -> ArraySlice<Float>
    {
       assert(r >= 0 && r < fRows, "Invalid row requested: \(r).")
       let start = r * fCols
@@ -47,7 +54,7 @@ import Foundation
     * with wrapping to a closure which will return the new value of the cell.
     * Neighborhood includes current cell's value at its center.
     */
-   func ProcessCells(closure: (row: Int, col: Int, neighborhood: Float) -> Void)
+   func ProcessCells(closure: (_ row: Int, _ col: Int, _ neighborhood: Float) -> Void)
    {
       fRowSlices[0] = self.Row(fRows - 1)
       fRowSlices[1] = self.Row(0)
@@ -63,17 +70,17 @@ import Foundation
          {
             let nextCol = (c + 1) % fCols
 
-            let count = self.CountNeighbors(prev: prevCol, next: nextCol,
+            let count = self.CountNeighbors(prevCol, next: nextCol,
                                  rowSlices: fRowSlices, rowLen: fCols) - fGrid[n]
             n += 1
             
             prevCol = c // update this here, so we call closure last for tail call elimination?
             
-            closure(row: r, col: c, neighborhood: count)
+            closure(r, c, count)
          }
          
          nextRowIndex = (nextRowIndex + 1) % fRows
-         fRowSlices.removeAtIndex(0)
+         fRowSlices.remove(at: 0)
          fRowSlices.append(self.Row(nextRowIndex))
       }
    }
@@ -85,7 +92,7 @@ import Foundation
     * @param next The final column index to include which may be less than prev
     * @returns Array of the values of the three rows from prev to next, wrapping.
     */
-   private func CountNeighbors(prev prev: Int, next: Int, rowSlices: [ArraySlice<Float>],
+   private func CountNeighbors(_ prev: Int, next: Int, rowSlices: [ArraySlice<Float>],
                                     rowLen: Int) -> Float
    {
       assert(prev != next, "Invalid column range passed to gather neighbors, column \(prev) to \(next).")
@@ -113,7 +120,8 @@ import Foundation
    
    
    // Caches of objects used in cell processing
-   var fRowSlices = [ArraySlice<Float>](count: 3, repeatedValue: ArraySlice<Float>())
+   var fRowSlices = [ArraySlice<Float>](repeating: ArraySlice<Float>(), count: 3)
 #endif
 
+   var fDensity : Float = 0.1
 }

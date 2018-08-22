@@ -24,7 +24,7 @@ public class Matrix
    {
       fRows = rows
       fCols = cols
-      fGrid = [Float](count: rows * cols, repeatedValue: 0)
+      fGrid = [Float](repeating: 0, count: rows * cols)
    }
    
    subscript(row: Int, col: Int) -> Float
@@ -39,12 +39,12 @@ public class Matrix
       set { fGrid[index] = newValue }
    }
    
-   /*final*/ func forEach(body: (value: Float) -> Void)
+   /*final*/ func forEach(body: (_ value: Float) -> Void)
    {
       fGrid.forEach(body)
    }
    
-   private func ValidatedIndex(row: Int, _ col: Int) -> Int
+   private func ValidatedIndex(_ row: Int, _ col: Int) -> Int
    {
       let i = row * fCols + col
       assert(i < self.length, "Invalid subscripts, row \(row), column \(col) = \(i), where grid length is \(self.length).")

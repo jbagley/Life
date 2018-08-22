@@ -10,11 +10,11 @@ import Accelerate
 import Cocoa
 
 
-let kDefaultWidth = 10
-let kDefaultHeight = 10
+public let kDefaultWidth = 10
+public let kDefaultHeight = 10
 
 
-/*final*/ public class GameOfLife
+final public class GameOfLife
 {
    public convenience init()
    {
@@ -36,7 +36,7 @@ let kDefaultHeight = 10
 
       self.resize(rows: rows, columns: columns)
       
-      self.currentWorld.Seed(initialDensity)
+      self.currentWorld.Seed(density: initialDensity)
    }
    
    
@@ -62,19 +62,19 @@ let kDefaultHeight = 10
          
          let rowLength = current.fCols
          let paddedRowLength = rowLength + 2 // row length of fConvBuffer
-         
+         var offset = paddedRowLength + 1;
+      
          var src = UnsafePointer<Float>(current.fGrid)
-         var dest = UnsafeMutablePointer<Float>(fConvBuffer) + paddedRowLength + 1
          for _ in 0..<current.fRows
          {
-            cblas_scopy(Int32(rowLength), src, 1, dest, 1)
+            cblas_scopy(Int32(rowLength), src, 1, &fConvBuffer + offset, 1)
             src += rowLength
-            dest += paddedRowLength
+            offset += paddedRowLength
          }
          
          // Wrap values into padding of input which gives wrapping behavior when
          // convolving.
-         let padRows = Int32(current.fRows + 2)
+         let padRows = current.fRows + 2
          
          // Wrap first and last rows
          cblas_scopy(Int32(paddedRowLength), &fConvBuffer + (padRows - 2) * paddedRowLength, 1,
@@ -83,9 +83,9 @@ let kDefaultHeight = 10
                      &fConvBuffer + (padRows - 1) * paddedRowLength, 1)
          
          // Wrap first and last columns, jumping ahead by one row at a time.
-         cblas_scopy(padRows, &fConvBuffer + paddedRowLength - 2, Int32(paddedRowLength),
+         cblas_scopy(Int32(padRows), &fConvBuffer + paddedRowLength - 2, Int32(paddedRowLength),
                      &fConvBuffer, Int32(paddedRowLength))
-         cblas_scopy(padRows, &fConvBuffer + 1, Int32(paddedRowLength),
+         cblas_scopy(Int32(padRows), &fConvBuffer + 1, Int32(paddedRowLength),
                      &fConvBuffer + paddedRowLength - 1, Int32(paddedRowLength))
          
          // Count neighbors.
@@ -94,15 +94,13 @@ let kDefaultHeight = 10
          
          // Copy back to world grid
          src = UnsafePointer<Float>(fConvBuffer) + paddedRowLength + 1
-         dest = UnsafeMutablePointer<Float>(current.fGrid)
-         for _ in 0..<current.fRows
+         for r in 0..<current.fRows
          {
-            cblas_scopy(Int32(rowLength), src, 1, dest, 1)
+            cblas_scopy(Int32(rowLength), src, 1, &current.fGrid + r * rowLength, 1)
             src += paddedRowLength
-            dest += rowLength
          }
 
-         self.ApplyRulesToWorld(current, out: next)
+         self.ApplyRulesToWorld(input: current, out: next)
          
       #endif
 
@@ -110,13 +108,13 @@ let kDefaultHeight = 10
    }
    
    
-   public func resize(rows rows: Int, columns: Int)
+   public func resize(rows: Int, columns: Int)
    {
       fWorlds = [ World(rows: rows, cols: columns), World(rows: rows, cols: columns) ]
       
       let paddedSize = (rows + 2) * (columns + 2)
-      fSums = [Float](count: paddedSize, repeatedValue: 0.0)
-      fConvBuffer = [Float](count: paddedSize, repeatedValue: 0.0)
+      fSums = [Float](repeating: 0.0, count: paddedSize)
+      fConvBuffer = [Float](repeating: 0.0, count: paddedSize)
    }
    
    
@@ -154,7 +152,7 @@ let kDefaultHeight = 10
             // fSums is size of padded matrix used for convolution. Skip first 
             // row and first cell in second row.
             let pi = (r + 1) * padCols + c + 1
-            out[r, c] = self.NextState(input[r, c], neighborCount: fSums[pi])
+            out[r, c] = self.NextState(current: input[r, c], neighborCount: fSums[pi])
          }
       }
    }

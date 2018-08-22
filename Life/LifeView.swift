@@ -10,7 +10,7 @@ import Cocoa
 
 /// TODO Needs to be informed when game world resizes to realloc fCellBounds and fLiveCellCache
 
-/*final*/ public class LifeView : NSView
+final public class LifeView : NSView, CALayerDelegate
 {
    init(frame: NSRect, life: GameOfLife)
    {
@@ -21,7 +21,7 @@ import Cocoa
       fLiveCellCache.reserveCapacity(fLife!.currentWorld.length)
       
       super.init(frame: frame)
-      
+   
       self.CalcCellBounds()
    }
    
@@ -37,19 +37,18 @@ import Cocoa
    
    override public func awakeFromNib()
    {
-      self.CalcCellBounds()
-      
       self.wantsLayer = true
       self.layer?.backgroundColor = fDeadColor
+      self.layer?.delegate = self
    }
    
    
    public func indexOfCellContainingPoint(loc: NSPoint) -> Int?
    {
       let cgLoc = NSPointToCGPoint(loc)
-      for (i, b) in fCellBounds.enumerate()
+      for (i, b) in fCellBounds.enumerated()
       {
-         if (CGRectContainsPoint(b, cgLoc))
+         if (b.contains(cgLoc))
          {
             return i
          }
@@ -58,9 +57,9 @@ import Cocoa
    }
    
    
-   public func redrawCellAtIndex(cellIndex: Int)
+   public func redrawCell(atIndex cellIndex: Int)
    {
-      self.setNeedsDisplayInRect(NSRectFromCGRect(fCellBounds[cellIndex]))
+      self.setNeedsDisplay(NSRectFromCGRect(fCellBounds[cellIndex]))
    }
    
    
@@ -79,13 +78,13 @@ import Cocoa
       let cellWidth = max(self.frame.size.width / CGFloat(life.width), 1)
       let cellHeight = max(self.frame.size.height / CGFloat(life.height), 1)
       
-      var cellBounds = CGRectMake(border, border, cellWidth - border, cellHeight - border)
+      var cellBounds = CGRect(x: border, y: border, width: cellWidth - border, height: cellHeight - border)
       
       for r in 0..<life.height
       {
          for c in 0..<life.width
          {
-            cellBounds.origin = CGPointMake(CGFloat(c) * cellWidth + border, CGFloat(r) * cellHeight + border)
+            cellBounds.origin = CGPoint(x: CGFloat(c) * cellWidth + border, y: CGFloat(r) * cellHeight + border)
             fCellBounds.append(cellBounds);
          }
       }
@@ -93,13 +92,15 @@ import Cocoa
    }
    
    
-   override public func drawRect(dirtyRect: NSRect)
+   override public func draw(_ dirtyRect: NSRect)
    {
-      super.drawRect(dirtyRect)
+      super.draw(dirtyRect)
    }
    
    
-   override public func drawLayer(layer: CALayer, inContext ctx: CGContext)
+   // MARK: - CALAyerDelegate
+
+   public func draw(_ layer: CALayer, in ctx: CGContext)
    {
       if (self.inLiveResize)
       {
@@ -110,36 +111,42 @@ import Cocoa
       
       // Cache live cell bounds, dead cells are background color
       fLiveCellCache.removeAll()
-      for (index, val) in world.fGrid.enumerate()
+      for (index, val) in world.fGrid.enumerated()
       {
-         if (1.0 == val)
+         if (1.0 == val && index < fCellBounds.count)
          {
             fLiveCellCache.append(fCellBounds[index])
          }
       }
 
-      CGContextSetFillColorWithColor(ctx, fLiveColor)
-      CGContextFillRects(ctx, &fLiveCellCache, fLiveCellCache.count)
+      ctx.setFillColor(fLiveColor)
+      ctx.fill(fLiveCellCache)
       
       if (fCellBounds[0].size.width > 8 && fCellBounds[0].size.height > 8)
       {
-         CGContextSetStrokeColorWithColor(ctx, NSColor.grayColor().CGColor)
+         ctx.setStrokeColor(NSColor.gray.cgColor)
          for bounds in fCellBounds
          {
-            CGContextStrokeRect(ctx, bounds)
+            ctx.stroke(bounds)
          }
       }
    }
    
+   // MARK: - Member Vars
    
    override public var frame: NSRect { didSet { self.CalcCellBounds() } }
 
-   
    var fCellBounds: [CGRect]
    var fLiveCellCache: [CGRect] // not always valid, kept to prevent allocation in drawLayer
 
    var fLife: GameOfLife? = nil
+   {
+      didSet
+      {
+         self.CalcCellBounds();
+      }
+   }
    
-   @IBOutlet var fLiveColor: CGColor! = NSColor.whiteColor().CGColor
-   @IBOutlet var fDeadColor: CGColor! = NSColor.blackColor().CGColor
+   @IBOutlet var fLiveColor: CGColor! = NSColor.green.cgColor
+   @IBOutlet var fDeadColor: CGColor! = NSColor.purple.cgColor
 }
