@@ -10,15 +10,15 @@ import Accelerate
 import Cocoa
 
 
-public let kDefaultWidth = 10
-public let kDefaultHeight = 10
+public let kDefaultWidth = 128
+public let kDefaultHeight = 128
 
 
 final public class GameOfLife
 {
    public convenience init()
    {
-      // Initialize with Conway's standard rules B2/S23
+      // Initialize with Conway's standard rules B3/S23
       self.init(born: [3.0], staysAlive: [2.0, 3.0])
    }
    
@@ -35,12 +35,28 @@ final public class GameOfLife
       fConvBuffer = [Float]()
 
       self.resize(rows: rows, columns: columns)
-      
+
       self.currentWorld.Seed(density: initialDensity)
    }
    
+   public init(born: [Float], staysAlive: [Float],
+               rows: Int = kDefaultHeight, columns: Int = kDefaultWidth)
+   {
+      fBornRule = born
+      fStaysAliveRule = staysAlive
+      
+      fCurrent = 0
+      fWorlds = [World]()
+      fSums = [Float]()
+      fConvBuffer = [Float]()
+      
+      self.resize(rows: rows, columns: columns)
+
+      self.currentWorld.SeedX()
+   }
    
-   public func tick()
+   
+   public func tick() -> Int
    {
       let current = self.currentWorld
       
@@ -50,7 +66,7 @@ final public class GameOfLife
       #if false
          
          // Slower, non-vectorized version
-         current.ProcessCells { next[$0, $1] = self.NextState(current[$0, $1], neighborCount: $2) }
+         current.ProcessCells { next[$0, $1] = self.NextState(current:[$0, $1], neighborCount: $2) }
          
       #else
          
@@ -81,19 +97,22 @@ final public class GameOfLife
                      &fConvBuffer, 1)
          cblas_scopy(Int32(paddedRowLength), &fConvBuffer + paddedRowLength, 1,
                      &fConvBuffer + (padRows - 1) * paddedRowLength, 1)
-         
+      
+      
+         let convBufferPtr = UnsafePointer<Float>(fConvBuffer);
+      
          // Wrap first and last columns, jumping ahead by one row at a time.
-         cblas_scopy(Int32(padRows), &fConvBuffer + paddedRowLength - 2, Int32(paddedRowLength),
+         cblas_scopy(Int32(padRows), convBufferPtr + paddedRowLength - 2, Int32(paddedRowLength),
                      &fConvBuffer, Int32(paddedRowLength))
-         cblas_scopy(Int32(padRows), &fConvBuffer + 1, Int32(paddedRowLength),
-                     &fConvBuffer + paddedRowLength - 1, Int32(paddedRowLength))
+         cblas_scopy(Int32(padRows), convBufferPtr + 1, Int32(paddedRowLength),
+                     UnsafeMutablePointer<Float>(&fConvBuffer) + paddedRowLength - 1, Int32(paddedRowLength))
          
          // Count neighbors.
          vDSP_f3x3(&fConvBuffer, vDSP_Length(padRows), vDSP_Length(paddedRowLength),
                    &fSumKernel, &fSums)
          
          // Copy back to world grid
-         src = UnsafePointer<Float>(fConvBuffer) + paddedRowLength + 1
+         src = convBufferPtr + paddedRowLength + 1
          for r in 0..<current.fRows
          {
             cblas_scopy(Int32(rowLength), src, 1, &current.fGrid + r * rowLength, 1)
@@ -105,6 +124,7 @@ final public class GameOfLife
       #endif
 
       fCurrent = nextIndex
+      return self.population
    }
    
    
@@ -173,12 +193,27 @@ final public class GameOfLife
       return newVal
    }
    
+   public func RuleString() -> String
+   {
+      var rule = "b"
+      for b in fBornRule
+      {
+         rule += "\(Int(b))"
+      }
+      rule += "/s"
+      for s in fStaysAliveRule
+      {
+         rule += "\(Int(s))"
+      }
+      return rule;
+   }
 
    // MARK: Member vars
    
    var fCurrent = 0
    var fWorlds: [World]
    var currentWorld: World { return fWorlds[fCurrent] }
+   var population: Int { return fWorlds[fCurrent].population }
 
    var fBornRule: [Float]
    var fStaysAliveRule: [Float]
@@ -191,4 +226,5 @@ final public class GameOfLife
    
    var width: Int { return self.currentWorld.fCols }
    var height: Int { return self.currentWorld.fRows }
+   var count: Int { return self.currentWorld.fGrid.count }
 }

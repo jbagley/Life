@@ -20,6 +20,21 @@ import Foundation
    }
    
    
+   func SeedX()
+   {
+      let midx = fCols / 2
+      let midy = fRows / 2
+      var dim = min(midx, midy) - 1
+      for _ in 0..<midx
+      {
+         fGrid[(midy - dim) * fCols + midx - dim] = 1
+         fGrid[(midy + dim) * fCols + midx - dim] = 1
+         fGrid[(midy - dim) * fCols + midx + dim] = 1
+         fGrid[(midy + dim) * fCols + midx + dim] = 1
+         dim -= 1
+      }
+   }
+   
    func RandomLiveOrDie(density: Float) -> Float
    {
       let randVal: Float = Float(arc4random()) / Float(RAND_MAX)
@@ -33,10 +48,11 @@ import Foundation
       fGrid = fGrid.map { _ in return self.RandomLiveOrDie(density: density) }
    }
    
-   
+
    func Seed()
    {
-      self.Seed(density: fDensity)
+      //self.Seed(density: fDensity)
+      self.SeedX()
    }
    
    
@@ -123,5 +139,6 @@ import Foundation
    var fRowSlices = [ArraySlice<Float>](repeating: ArraySlice<Float>(), count: 3)
 #endif
 
+   var population : Int { return Int(self.fGrid.reduce(0, +)) }
    var fDensity : Float = 0.1
 }

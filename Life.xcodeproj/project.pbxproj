@@ -7,11 +7,25 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		96003F192138CC9E003CF2CE /* Glider.lif in Resources */ = {isa = PBXBuildFile; fileRef = 96003F182138CC9E003CF2CE /* Glider.lif */; };
+		96003F1B2138F8D4003CF2CE /* Block.lif in Resources */ = {isa = PBXBuildFile; fileRef = 96003F1A2138F8D4003CF2CE /* Block.lif */; };
+		96003F1D2138FABD003CF2CE /* Pentadecathlon.lif in Resources */ = {isa = PBXBuildFile; fileRef = 96003F1C2138FABD003CF2CE /* Pentadecathlon.lif */; };
+		96003F1F2138FB4D003CF2CE /* Blinker-.lif in Resources */ = {isa = PBXBuildFile; fileRef = 96003F1E2138FB4D003CF2CE /* Blinker-.lif */; };
+		96003F212138FB7A003CF2CE /* Blinker|.lif in Resources */ = {isa = PBXBuildFile; fileRef = 96003F202138FB7A003CF2CE /* Blinker|.lif */; };
+		96003F232138FD3B003CF2CE /* BiBlock.lif in Resources */ = {isa = PBXBuildFile; fileRef = 96003F222138FD3B003CF2CE /* BiBlock.lif */; };
+		96003F252138FD9E003CF2CE /* Beacon.lif in Resources */ = {isa = PBXBuildFile; fileRef = 96003F242138FD9E003CF2CE /* Beacon.lif */; };
+		96003F272138FEE4003CF2CE /* GosperGun.lif in Resources */ = {isa = PBXBuildFile; fileRef = 96003F262138FEE4003CF2CE /* GosperGun.lif */; };
+		96003F2921390735003CF2CE /* PiGun.lif in Resources */ = {isa = PBXBuildFile; fileRef = 96003F2821390735003CF2CE /* PiGun.lif */; };
+		96003F2B213929AA003CF2CE /* RleFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96003F2A213929AA003CF2CE /* RleFile.swift */; };
+		96003F2D21394BB8003CF2CE /* LwssTagalong.rle in Resources */ = {isa = PBXBuildFile; fileRef = 96003F2C21394BB8003CF2CE /* LwssTagalong.rle */; };
+		96003F2F21412DA3003CF2CE /* TenCellInf.rle in Resources */ = {isa = PBXBuildFile; fileRef = 96003F2E21412DA3003CF2CE /* TenCellInf.rle */; };
+		96003F3121412EE1003CF2CE /* AcornSynth.rle in Resources */ = {isa = PBXBuildFile; fileRef = 96003F3021412EE1003CF2CE /* AcornSynth.rle */; };
+		961FC50221379CB5004F891E /* LifeFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 961FC50121379CB5004F891E /* LifeFile.swift */; };
+		961FC5042138AC53004F891E /* SpeciesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 961FC5032138AC53004F891E /* SpeciesManager.swift */; };
 		963E98941CA0CD7F00299B80 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98931CA0CD7F00299B80 /* AppDelegate.swift */; };
 		963E98961CA0CD7F00299B80 /* LifeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98951CA0CD7F00299B80 /* LifeViewController.swift */; };
 		963E98981CA0CD7F00299B80 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 963E98971CA0CD7F00299B80 /* Assets.xcassets */; };
 		963E989B1CA0CD8000299B80 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 963E98991CA0CD8000299B80 /* Main.storyboard */; };
-		963E98A61CA0CD8000299B80 /* LifeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98A51CA0CD8000299B80 /* LifeTests.swift */; };
 		963E98B11CA0CD8000299B80 /* LifeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98B01CA0CD8000299B80 /* LifeUITests.swift */; };
 		963E98BF1CA0CDC100299B80 /* Matrix.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98BE1CA0CDC100299B80 /* Matrix.swift */; };
 		963E98C11CA0CEA800299B80 /* World.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98C01CA0CEA800299B80 /* World.swift */; };
@@ -38,6 +52,21 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		96003F182138CC9E003CF2CE /* Glider.lif */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Glider.lif; sourceTree = "<group>"; };
+		96003F1A2138F8D4003CF2CE /* Block.lif */ = {isa = PBXFileReference; lastKnownFileType = text; path = Block.lif; sourceTree = "<group>"; };
+		96003F1C2138FABD003CF2CE /* Pentadecathlon.lif */ = {isa = PBXFileReference; lastKnownFileType = text; path = Pentadecathlon.lif; sourceTree = "<group>"; };
+		96003F1E2138FB4D003CF2CE /* Blinker-.lif */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Blinker-.lif"; sourceTree = "<group>"; };
+		96003F202138FB7A003CF2CE /* Blinker|.lif */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Blinker|.lif"; sourceTree = "<group>"; };
+		96003F222138FD3B003CF2CE /* BiBlock.lif */ = {isa = PBXFileReference; lastKnownFileType = text; path = BiBlock.lif; sourceTree = "<group>"; };
+		96003F242138FD9E003CF2CE /* Beacon.lif */ = {isa = PBXFileReference; lastKnownFileType = text; path = Beacon.lif; sourceTree = "<group>"; };
+		96003F262138FEE4003CF2CE /* GosperGun.lif */ = {isa = PBXFileReference; lastKnownFileType = text; path = GosperGun.lif; sourceTree = "<group>"; };
+		96003F2821390735003CF2CE /* PiGun.lif */ = {isa = PBXFileReference; lastKnownFileType = text; path = PiGun.lif; sourceTree = "<group>"; };
+		96003F2A213929AA003CF2CE /* RleFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RleFile.swift; sourceTree = "<group>"; };
+		96003F2C21394BB8003CF2CE /* LwssTagalong.rle */ = {isa = PBXFileReference; lastKnownFileType = text; path = LwssTagalong.rle; sourceTree = "<group>"; };
+		96003F2E21412DA3003CF2CE /* TenCellInf.rle */ = {isa = PBXFileReference; lastKnownFileType = text; path = TenCellInf.rle; sourceTree = "<group>"; };
+		96003F3021412EE1003CF2CE /* AcornSynth.rle */ = {isa = PBXFileReference; lastKnownFileType = text; path = AcornSynth.rle; sourceTree = "<group>"; };
+		961FC50121379CB5004F891E /* LifeFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeFile.swift; sourceTree = "<group>"; };
+		961FC5032138AC53004F891E /* SpeciesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeciesManager.swift; sourceTree = "<group>"; };
 		963E98901CA0CD7F00299B80 /* Life.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Life.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		963E98931CA0CD7F00299B80 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		963E98951CA0CD7F00299B80 /* LifeViewController.swift */ = {isa = PBXFileReference; indentWidth = 3; lastKnownFileType = sourcecode.swift; path = LifeViewController.swift; sourceTree = "<group>"; tabWidth = 3; usesTabs = 0; };
@@ -45,7 +74,6 @@
 		963E989A1CA0CD8000299B80 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		963E989C1CA0CD8000299B80 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		963E98A11CA0CD8000299B80 /* LifeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LifeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		963E98A51CA0CD8000299B80 /* LifeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeTests.swift; sourceTree = "<group>"; };
 		963E98A71CA0CD8000299B80 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		963E98AC1CA0CD8000299B80 /* LifeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LifeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		963E98B01CA0CD8000299B80 /* LifeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeUITests.swift; sourceTree = "<group>"; };
@@ -82,6 +110,25 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		96003F172138CC5F003CF2CE /* Species */ = {
+			isa = PBXGroup;
+			children = (
+				96003F3021412EE1003CF2CE /* AcornSynth.rle */,
+				96003F242138FD9E003CF2CE /* Beacon.lif */,
+				96003F222138FD3B003CF2CE /* BiBlock.lif */,
+				96003F1E2138FB4D003CF2CE /* Blinker-.lif */,
+				96003F202138FB7A003CF2CE /* Blinker|.lif */,
+				96003F1A2138F8D4003CF2CE /* Block.lif */,
+				96003F182138CC9E003CF2CE /* Glider.lif */,
+				96003F262138FEE4003CF2CE /* GosperGun.lif */,
+				96003F2C21394BB8003CF2CE /* LwssTagalong.rle */,
+				96003F1C2138FABD003CF2CE /* Pentadecathlon.lif */,
+				96003F2821390735003CF2CE /* PiGun.lif */,
+				96003F2E21412DA3003CF2CE /* TenCellInf.rle */,
+			);
+			path = Species;
+			sourceTree = "<group>";
+		};
 		963E98871CA0CD7F00299B80 = {
 			isa = PBXGroup;
 			children = (
@@ -110,8 +157,12 @@
 			children = (
 				963E98931CA0CD7F00299B80 /* AppDelegate.swift */,
 				963E98C21CA0D03300299B80 /* GameOfLife.swift */,
+				961FC50121379CB5004F891E /* LifeFile.swift */,
+				96003F2A213929AA003CF2CE /* RleFile.swift */,
 				963E98951CA0CD7F00299B80 /* LifeViewController.swift */,
 				963E98BE1CA0CDC100299B80 /* Matrix.swift */,
+				96003F172138CC5F003CF2CE /* Species */,
+				961FC5032138AC53004F891E /* SpeciesManager.swift */,
 				963E98C61CA0DBDE00299B80 /* UI */,
 				963E98C01CA0CEA800299B80 /* World.swift */,
 				963E98971CA0CD7F00299B80 /* Assets.xcassets */,
@@ -123,7 +174,6 @@
 		963E98A41CA0CD8000299B80 /* LifeTests */ = {
 			isa = PBXGroup;
 			children = (
-				963E98A51CA0CD8000299B80 /* LifeTests.swift */,
 				96AD973C1CA23C090035E676 /* WorldTests.swift */,
 				963E98A71CA0CD8000299B80 /* Info.plist */,
 			);
@@ -211,7 +261,7 @@
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 0720;
-				LastUpgradeCheck = 0940;
+				LastUpgradeCheck = 1100;
 				ORGANIZATIONNAME = "Jason Bagley";
 				TargetAttributes = {
 					963E988F1CA0CD7F00299B80 = {
@@ -232,6 +282,7 @@
 			developmentRegion = English;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				English,
 				en,
 				Base,
 			);
@@ -252,7 +303,19 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				96003F3121412EE1003CF2CE /* AcornSynth.rle in Resources */,
 				963E98981CA0CD7F00299B80 /* Assets.xcassets in Resources */,
+				96003F2F21412DA3003CF2CE /* TenCellInf.rle in Resources */,
+				96003F2921390735003CF2CE /* PiGun.lif in Resources */,
+				96003F252138FD9E003CF2CE /* Beacon.lif in Resources */,
+				96003F1B2138F8D4003CF2CE /* Block.lif in Resources */,
+				96003F232138FD3B003CF2CE /* BiBlock.lif in Resources */,
+				96003F212138FB7A003CF2CE /* Blinker|.lif in Resources */,
+				96003F1D2138FABD003CF2CE /* Pentadecathlon.lif in Resources */,
+				96003F2D21394BB8003CF2CE /* LwssTagalong.rle in Resources */,
+				96003F192138CC9E003CF2CE /* Glider.lif in Resources */,
+				96003F1F2138FB4D003CF2CE /* Blinker-.lif in Resources */,
+				96003F272138FEE4003CF2CE /* GosperGun.lif in Resources */,
 				963E989B1CA0CD8000299B80 /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -278,11 +341,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				961FC50221379CB5004F891E /* LifeFile.swift in Sources */,
 				963E98C51CA0D15300299B80 /* LifeView.swift in Sources */,
 				963E98C31CA0D03300299B80 /* GameOfLife.swift in Sources */,
 				963E98961CA0CD7F00299B80 /* LifeViewController.swift in Sources */,
 				963E98941CA0CD7F00299B80 /* AppDelegate.swift in Sources */,
+				96003F2B213929AA003CF2CE /* RleFile.swift in Sources */,
 				963E98C11CA0CEA800299B80 /* World.swift in Sources */,
+				961FC5042138AC53004F891E /* SpeciesManager.swift in Sources */,
 				963E98BF1CA0CDC100299B80 /* Matrix.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -292,7 +358,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				96AD973D1CA23C090035E676 /* WorldTests.swift in Sources */,
-				963E98A61CA0CD8000299B80 /* LifeTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -335,6 +400,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
@@ -390,6 +456,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
@@ -438,6 +505,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				INFOPLIST_FILE = Life/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
@@ -451,6 +519,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				INFOPLIST_FILE = Life/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";

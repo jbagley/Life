@@ -12,9 +12,11 @@ class LifeViewController: NSViewController
 {
    required init?(coder: NSCoder)
    {
-      lifeView = nil
-      fGeneration = 1
+      fGeneration = 0
+      fPopulation = 0
       fTickTiming = 1000.0;
+      fSpeciesManager = SpeciesManager()
+
       super.init(coder: coder)
    }
    
@@ -22,23 +24,23 @@ class LifeViewController: NSViewController
    {
       super.viewDidLoad()
       
-      self.lifeView.fLife = GameOfLife(born: [3.0], staysAlive: [2.0, 3.0],
-                                       initialDensity: 0.11,
-                                       rows: 1024, columns: 1024)
+      // standard rules B3/S23
+      let life = GameOfLife(born: [3.0], staysAlive: [2.0, 3.0],
+                            initialDensity: 0.18,
+                            rows: 128, columns: 128)
       
-      self.fGenLabel?.wantsLayer = true
-      /*self.fGenLabel?.layer?.shadowOffset = NSMakeSize(-3, 4)
-      self.fGenLabel?.layer?.shadowOpacity = 0.4*/
+      self.lifeView.fLife = life
       
-      self.fStasisLabel?.wantsLayer = true
-      /*self.fStasisLabel?.layer?.shadowOffset = NSMakeSize(-3, 4)
-      self.fStasisLabel?.layer?.shadowOpacity = 0.5*/
+      self.lifeView.menu = self.BuildSpeciesMenu()
       
       fGeneration = 1
-      
+      fPopulation = life.population
+
       fFpsLabel?.floatValue = 0;
+      fRulesLabel?.stringValue = life.RuleString()
       
-      self.start()
+      //self.start()
+      self.stop()
    }
 
 #if false
@@ -60,23 +62,16 @@ class LifeViewController: NSViewController
       {
          return;
       }
-      
-      /*if (life.reachedStasis())
+
+      var loc = theEvent.locationInWindow
+      loc = self.lifeView.convert(loc, from: nil)
+      if let cellIndex = self.lifeView.indexOfCellContainingPoint(loc: loc)
       {
-         self.seed(self)
+         //!!! Refactor for less 'distance' to action
+         let state = life.currentWorld[cellIndex]
+         life.currentWorld[cellIndex] = (state != 1.0 ? 1.0 : 0.0)
+         self.lifeView.redrawCell(atIndex: cellIndex)
       }
-      else
-      {*/
-         var loc = theEvent.locationInWindow
-         loc = self.lifeView.convert(loc, from: nil)
-         if let cellIndex = self.lifeView.indexOfCellContainingPoint(loc: loc)
-         {
-            //!!! Refactor for less 'distance' to action
-            let state = life.currentWorld[cellIndex]
-            life.currentWorld[cellIndex] = (state != 1.0 ? 1.0 : 0.0)
-            self.lifeView.redrawCell(atIndex: cellIndex)
-         }
-      //}
    }
 
    
@@ -94,11 +89,13 @@ class LifeViewController: NSViewController
       self.start()
    }
    
-   @IBAction func step(sender: AnyObject?)
+   
+   @IBAction func stepWithSender(sender: AnyObject?)
    {
       if let life = self.lifeView.fLife
       {
-         life.tick()
+         fPopulation = life.tick()
+         self.fGeneration += 1
          self.lifeView.needsDisplay = true
       }
    }
@@ -109,6 +106,7 @@ class LifeViewController: NSViewController
       if let life = self.lifeView.fLife
       {
          life.clear()
+         fPopulation = life.population;
          self.lifeView.needsDisplay = true
       }
    }
@@ -118,11 +116,11 @@ class LifeViewController: NSViewController
    {
       if let life = self.lifeView.fLife
       {
-         life.currentWorld.Seed()
-         self.lifeView.needsDisplay = true
+         life.currentWorld.SeedX()
          fGeneration = 1
+         fPopulation = life.population;
       
-         self.start()
+         self.lifeView.needsDisplay = true
       }
    }
    
@@ -131,9 +129,9 @@ class LifeViewController: NSViewController
    {
       fPlayButton.title = "Pause"
       
-      fGenLabel?.isHidden = false;
-      fStasisLabel.isHidden = true;
- 
+      self.lifeView.messageIsHidden = true;
+      self.lifeView.needsDisplay = true;
+      
       fTimer?.invalidate()
       fTimer = Timer.scheduledTimer(timeInterval: 1.0 / 30.0, target: self,
                                     selector: #selector(Tick),
@@ -148,6 +146,54 @@ class LifeViewController: NSViewController
    }
    
    
+   @objc func insertSpecies(_ menuItem: NSMenuItem)
+   {
+      self.insertSpecies(named: menuItem.title)
+   }
+   
+   
+   private func insertSpecies(named name: String)
+   {
+      if let coords = fSpeciesManager.Species(named: name),
+         let cellPt = lifeView?.fContextualMenuPoint,
+         let life = self.lifeView.fLife
+      {
+         let rowLength = life.width
+         if let rootCell = lifeView.indexOfCellContainingPoint(loc: cellPt)
+         {
+            // Iterating two values at a time, because they are x,y pairs in a flat array
+            for i in 0..<coords.count / 2
+            {
+               let d = coords[i * 2] + coords[i * 2 + 1] * rowLength 
+               let cellIndex = (rootCell + d) % life.count
+               life.currentWorld[cellIndex] = 1.0
+               self.lifeView.redrawCell(atIndex: cellIndex)
+            }
+         }
+         self.lifeView.needsDisplay = true
+      }
+   }
+   
+   private func BuildSpeciesMenu() -> NSMenu?
+   {
+      if let names = fSpeciesManager.names
+      {
+         let menu = NSMenu(title: "Species")
+         menu.autoenablesItems = false
+         for name in names.sorted()
+         {
+            let menuItem = NSMenuItem(title: name,
+                                      action: #selector(insertSpecies(_:)),
+                                      keyEquivalent: "")
+            menuItem.target = self
+            menu.addItem(menuItem)
+         }
+         return menu
+      }
+      return nil
+   }
+
+   
    @objc func Tick()
    {
       guard
@@ -160,20 +206,20 @@ class LifeViewController: NSViewController
       
       let started = NSDate().timeIntervalSince1970
 
-      life.tick()
+      fPopulation = life.tick()
       
       let ended = NSDate().timeIntervalSince1970
       fTickTiming = 0.09 * fTickTiming + 0.91 * (ended - started)
 
       if (life.reachedStasis())
       {
-         fStasisLabel.stringValue = "Reached Stasis: \(fGeneration)"
-         fStasisLabel.isHidden = false;
-         fGenLabel?.isHidden = true;
-
          self.stop()
+      
+         self.lifeView.message = "Reached Stasis: \(fGeneration)"
+         self.lifeView.messageIsHidden = false;
          fGeneration = 1
-         
+         self.lifeView.needsDisplay = true;
+
          return;
       }
       
@@ -192,17 +238,21 @@ class LifeViewController: NSViewController
    }
 
    var fGeneration: Int {
-      didSet { fGenLabel?.stringValue = "\(fGeneration)" }
+      willSet(generation) { self.lifeView?.generation = "\(generation)" }
    }
-   
-   @IBOutlet var lifeView: LifeView!
-   @IBOutlet var fGenLabel: NSTextField?
-   @IBOutlet var fStasisLabel: NSTextField!
+   var fPopulation: Int {
+      didSet { fPopLabel?.stringValue = "Pop: \(fPopulation)" }
+   }
+
+   @IBOutlet var lifeView: LifeView! = nil
+   @IBOutlet var fPopLabel: NSTextField?
    @IBOutlet weak var fPlayButton: NSButton!
+   @IBOutlet weak var fStepButton: NSButton!
    @IBOutlet var fFpsLabel: NSTextField?
+   @IBOutlet var fRulesLabel: NSTextField?
    
-   var fTimer: Timer?
-   
+   var fTimer: Timer?   
    var fTickTiming: TimeInterval;
+   var fSpeciesManager: SpeciesManager;
 }
 
