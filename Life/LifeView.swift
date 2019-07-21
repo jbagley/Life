@@ -94,7 +94,7 @@ final public class LifeView : NSView, CALayerDelegate
    private func initMessageLayer()
    {
       fMessageLayer.font = NSFont(name:"Bauhaus 93", size: 24)
-      fMessageLayer.alignmentMode = kCAAlignmentCenter
+      fMessageLayer.alignmentMode = CATextLayerAlignmentMode.center
       fMessageLayer.string = ""
       fMessageLayer.foregroundColor = NSColor.white.cgColor;
       fMessageLayer.backgroundColor = NSColor.clear.cgColor;
