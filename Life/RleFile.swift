@@ -18,10 +18,6 @@ public class RleFile
    
    public init(fileUrl: URL) throws
    {
-      fWidth = 0
-      fHeight = 0
-      fRule = "B3/S23"
-      fParser = PatternParser()
       let contents = try String(contentsOf: fileUrl, encoding: .utf8)
       try self.Parse(contents)
    }
@@ -85,10 +81,10 @@ public class RleFile
    /** x,y coordinate pairs in a simple array */
    public var coordinates : [Int] { return fParser.coordinates }
 
-   private var fParser : PatternParser
-   private var fRule : String
-   private var fWidth : Int
-   private var fHeight : Int
+   private var fParser = PatternParser()
+   private var fRule : String = "B3/S23"
+   private var fWidth : Int = 0
+   private var fHeight : Int = 0
 }
 
 
