@@ -63,63 +63,80 @@ final public class GameOfLife
       let nextIndex = (fCurrent + 1) % fWorlds.count
       let next = fWorlds[nextIndex]
 
-      #if false
-         
-         // Slower, non-vectorized version
-         current.ProcessCells { next[$0, $1] = self.NextState(current:[$0, $1], neighborCount: $2) }
-         
-      #else
-         
-         // Calculate sums of neighbors by convolution using SIMD.
-         // (Even with copying this was almost 5x faster)
-         
-         // We first must pad the grid to create desired wrapping at grid boundaries.
-         // $$$ Can we easily keep the world always padded?
-         
-         let rowLength = current.fCols
-         let paddedRowLength = rowLength + 2 // row length of fConvBuffer
-         var offset = paddedRowLength + 1;
-      
-         var src = UnsafePointer<Float>(current.fGrid)
-         for _ in 0..<current.fRows
-         {
-            cblas_scopy(Int32(rowLength), src, 1, &fConvBuffer + offset, 1)
-            src += rowLength
-            offset += paddedRowLength
-         }
-         
-         // Wrap values into padding of input which gives wrapping behavior when
-         // convolving.
-         let padRows = current.fRows + 2
-         
-         // Wrap first and last rows
-         cblas_scopy(Int32(paddedRowLength), &fConvBuffer + (padRows - 2) * paddedRowLength, 1,
-                     &fConvBuffer, 1)
-         cblas_scopy(Int32(paddedRowLength), &fConvBuffer + paddedRowLength, 1,
-                     &fConvBuffer + (padRows - 1) * paddedRowLength, 1)
-      
-      
-         let convBufferPtr = UnsafePointer<Float>(fConvBuffer);
-      
-         // Wrap first and last columns, jumping ahead by one row at a time.
-         cblas_scopy(Int32(padRows), convBufferPtr + paddedRowLength - 2, Int32(paddedRowLength),
-                     &fConvBuffer, Int32(paddedRowLength))
-         cblas_scopy(Int32(padRows), convBufferPtr + 1, Int32(paddedRowLength),
-                     UnsafeMutablePointer<Float>(&fConvBuffer) + paddedRowLength - 1, Int32(paddedRowLength))
-         
-         // Count neighbors.
-         vDSP_f3x3(&fConvBuffer, vDSP_Length(padRows), vDSP_Length(paddedRowLength),
-                   &fSumKernel, &fSums)
-         
-         // Copy back to world grid
-         src = convBufferPtr + paddedRowLength + 1
-         for r in 0..<current.fRows
-         {
-            cblas_scopy(Int32(rowLength), src, 1, &current.fGrid + r * rowLength, 1)
-            src += paddedRowLength
-         }
+      #if float
 
-         self.ApplyRulesToWorld(input: current, out: next)
+      // Slower, non-vectorized version
+      current.ProcessCells { next[$0, $1] = self.NextState(current:[$0, $1], neighborCount: $2) }
+
+      #else
+
+      // Calculate sums of neighbors by convolution using SIMD.
+      // (Even with copying this was almost 5x faster)
+
+      // We first must pad the grid to create desired wrapping at grid boundaries.
+      // $$$ Can we easily keep the world always padded?
+
+      let rowLength = current.fCols
+      let paddedRowLength = rowLength + 2 // row length of fConvBuffer
+
+      current.fGrid.withUnsafeMutableBufferPointer { srcBuffer in
+
+         var src = srcBuffer.baseAddress!
+
+         fConvBuffer.withUnsafeMutableBufferPointer { convBuffer in
+
+            let conv = convBuffer.baseAddress!
+
+            var offset = paddedRowLength + 1;
+
+            for _ in 0..<current.fRows
+            {
+               cblas_scopy(Int32(rowLength), src, 1, conv + offset, 1)
+               src += rowLength
+               offset += paddedRowLength
+            }
+
+            // Wrap values into padding of input which gives wrapping behavior when
+            // convolving.
+            let padRows = current.fRows + 2
+
+            // Wrap first and last rows
+            cblas_scopy(Int32(paddedRowLength), conv + (padRows - 2) * paddedRowLength, 1,
+                        conv, 1)
+            cblas_scopy(Int32(paddedRowLength), conv + paddedRowLength, 1,
+                        conv + (padRows - 1) * paddedRowLength, 1)
+
+
+            // Wrap first and last columns, jumping ahead by one row at a time.
+            cblas_scopy(Int32(padRows), conv + paddedRowLength - 2, Int32(paddedRowLength),
+                        conv, Int32(paddedRowLength))
+            cblas_scopy(Int32(padRows), conv + 1, Int32(paddedRowLength),
+                        conv + paddedRowLength - 1, Int32(paddedRowLength))
+
+            // Count neighbors.
+            vDSP_f3x3(conv, vDSP_Length(padRows), vDSP_Length(paddedRowLength),
+                      &fSumKernel, &fSums)
+         }
+      }
+
+
+      // Copy back to world grid
+      current.fGrid.withUnsafeMutableBufferPointer { destBuffer in
+
+         let dest = destBuffer.baseAddress!
+
+         fConvBuffer.withUnsafeMutableBufferPointer { srcBuffer in
+
+            var src = srcBuffer.baseAddress! + paddedRowLength + 1
+            for r in 0..<current.fRows
+            {
+               cblas_scopy(Int32(rowLength), src, 1, dest + r * rowLength, 1)
+               src += paddedRowLength
+            }
+         }
+      }
+
+      self.ApplyRulesToWorld(input: current, out: next)
          
       #endif
 
