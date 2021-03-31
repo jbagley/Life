@@ -22,6 +22,8 @@
 		96003F3121412EE1003CF2CE /* AcornSynth.rle in Resources */ = {isa = PBXBuildFile; fileRef = 96003F3021412EE1003CF2CE /* AcornSynth.rle */; };
 		961FC50221379CB5004F891E /* LifeFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 961FC50121379CB5004F891E /* LifeFile.swift */; };
 		961FC5042138AC53004F891E /* SpeciesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 961FC5032138AC53004F891E /* SpeciesManager.swift */; };
+		962B3883261440B000D829EA /* GrandfatherProblem.rle in Resources */ = {isa = PBXBuildFile; fileRef = 962B3882261440B000D829EA /* GrandfatherProblem.rle */; };
+		962B38882614411F00D829EA /* Eater.rle in Resources */ = {isa = PBXBuildFile; fileRef = 962B38872614411F00D829EA /* Eater.rle */; };
 		963E98941CA0CD7F00299B80 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98931CA0CD7F00299B80 /* AppDelegate.swift */; };
 		963E98961CA0CD7F00299B80 /* LifeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98951CA0CD7F00299B80 /* LifeViewController.swift */; };
 		963E98981CA0CD7F00299B80 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 963E98971CA0CD7F00299B80 /* Assets.xcassets */; };
@@ -67,6 +69,8 @@
 		96003F3021412EE1003CF2CE /* AcornSynth.rle */ = {isa = PBXFileReference; lastKnownFileType = text; path = AcornSynth.rle; sourceTree = "<group>"; };
 		961FC50121379CB5004F891E /* LifeFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeFile.swift; sourceTree = "<group>"; };
 		961FC5032138AC53004F891E /* SpeciesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeciesManager.swift; sourceTree = "<group>"; };
+		962B3882261440B000D829EA /* GrandfatherProblem.rle */ = {isa = PBXFileReference; lastKnownFileType = text; path = GrandfatherProblem.rle; sourceTree = "<group>"; };
+		962B38872614411F00D829EA /* Eater.rle */ = {isa = PBXFileReference; lastKnownFileType = text; path = Eater.rle; sourceTree = "<group>"; };
 		963E98901CA0CD7F00299B80 /* Life.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Life.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		963E98931CA0CD7F00299B80 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		963E98951CA0CD7F00299B80 /* LifeViewController.swift */ = {isa = PBXFileReference; indentWidth = 3; lastKnownFileType = sourcecode.swift; path = LifeViewController.swift; sourceTree = "<group>"; tabWidth = 3; usesTabs = 0; };
@@ -125,6 +129,8 @@
 				96003F1C2138FABD003CF2CE /* Pentadecathlon.lif */,
 				96003F2821390735003CF2CE /* PiGun.lif */,
 				96003F2E21412DA3003CF2CE /* TenCellInf.rle */,
+				962B3882261440B000D829EA /* GrandfatherProblem.rle */,
+				962B38872614411F00D829EA /* Eater.rle */,
 			);
 			path = Species;
 			sourceTree = "<group>";
@@ -261,7 +267,7 @@
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 0720;
-				LastUpgradeCheck = 1100;
+				LastUpgradeCheck = 1230;
 				ORGANIZATIONNAME = "Jason Bagley";
 				TargetAttributes = {
 					963E988F1CA0CD7F00299B80 = {
@@ -309,6 +315,7 @@
 				96003F3121412EE1003CF2CE /* AcornSynth.rle in Resources */,
 				963E98981CA0CD7F00299B80 /* Assets.xcassets in Resources */,
 				96003F2F21412DA3003CF2CE /* TenCellInf.rle in Resources */,
+				962B3883261440B000D829EA /* GrandfatherProblem.rle in Resources */,
 				96003F2921390735003CF2CE /* PiGun.lif in Resources */,
 				96003F252138FD9E003CF2CE /* Beacon.lif in Resources */,
 				96003F1B2138F8D4003CF2CE /* Block.lif in Resources */,
@@ -316,6 +323,7 @@
 				96003F212138FB7A003CF2CE /* Blinker|.lif in Resources */,
 				96003F1D2138FABD003CF2CE /* Pentadecathlon.lif in Resources */,
 				96003F2D21394BB8003CF2CE /* LwssTagalong.rle in Resources */,
+				962B38882614411F00D829EA /* Eater.rle in Resources */,
 				96003F192138CC9E003CF2CE /* Glider.lif in Resources */,
 				96003F1F2138FB4D003CF2CE /* Blinker-.lif in Resources */,
 				96003F272138FEE4003CF2CE /* GosperGun.lif in Resources */,
@@ -404,8 +412,6 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
-				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
@@ -422,6 +428,7 @@
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
@@ -449,7 +456,6 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = macosx;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 4.0;
 			};
@@ -460,8 +466,6 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
-				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
@@ -478,6 +482,7 @@
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
@@ -498,7 +503,6 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
 				MTL_ENABLE_DEBUG_INFO = NO;
-				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_VERSION = 4.0;
 			};
@@ -513,6 +517,8 @@
 				DEVELOPMENT_TEAM = 399SC3FHQ4;
 				INFOPLIST_FILE = Life/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 10.11;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.jasonbagley.Life;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_COMPILATION_MODE = wholemodule;
@@ -529,6 +535,8 @@
 				DEVELOPMENT_TEAM = 399SC3FHQ4;
 				INFOPLIST_FILE = Life/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 10.11;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.jasonbagley.Life;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
