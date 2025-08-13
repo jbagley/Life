@@ -27,7 +27,7 @@ class LifeViewController: NSViewController
       // standard rules B3/S23
       let life = GameOfLife(born: [3.0], staysAlive: [2.0, 3.0],
                             initialDensity: 0.18,
-                            rows: 128, columns: 128)
+                            rows: 212, columns: 256)
       
       self.lifeView.fLife = life
       
@@ -196,19 +196,17 @@ class LifeViewController: NSViewController
    
    @objc func Tick()
    {
-      guard
-         let life = self.lifeView.fLife
+      guard let life = self.lifeView.fLife
       else
       {
-         // No life view.
          return;
       }
       
-      let started = NSDate().timeIntervalSince1970
+      let started = Date().timeIntervalSince1970
 
       fPopulation = life.tick()
       
-      let ended = NSDate().timeIntervalSince1970
+      let ended = Date().timeIntervalSince1970
       fTickTiming = 0.09 * fTickTiming + 0.91 * (ended - started)
 
       if (life.reachedStasis())

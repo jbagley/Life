@@ -37,7 +37,7 @@ import Foundation
    
    func RandomLiveOrDie(density: Float) -> Float
    {
-      let randVal: Float = Float(arc4random()) / Float(RAND_MAX)
+      let randVal = Float.random(in: 0..<1)
       return (randVal < density) ? 1 : 0
    }
    

@@ -67,10 +67,9 @@ final public class LifeView : NSView, CALayerDelegate
    
    public func indexOfCellContainingPoint(loc: NSPoint) -> Int?
    {
-      let cgLoc = NSPointToCGPoint(loc)
       for (i, b) in fCellBounds.enumerated()
       {
-         if (b.contains(cgLoc))
+         if (b.contains(loc))
          {
             return i
          }
@@ -127,7 +126,7 @@ final public class LifeView : NSView, CALayerDelegate
    
    public func redrawCell(atIndex cellIndex: Int)
    {
-      self.setNeedsDisplay(NSRectFromCGRect(fCellBounds[cellIndex]))
+      self.setNeedsDisplay(fCellBounds[cellIndex])
    }
    
    
