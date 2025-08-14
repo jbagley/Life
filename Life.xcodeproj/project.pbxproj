@@ -35,6 +35,7 @@
 		963E98C51CA0D15300299B80 /* LifeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98C41CA0D15300299B80 /* LifeView.swift */; };
 		963E98C61CA0D15400299B80 /* LifeRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98C51CA0D15400299B80 /* LifeRenderer.swift */; };
 		96AD973D1CA23C090035E676 /* WorldTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96AD973C1CA23C090035E676 /* WorldTests.swift */; };
+		96D6E55C2E4E88A1006E40FC /* Pulsar.rle in Resources */ = {isa = PBXBuildFile; fileRef = 96D6E55B2E4E8896006E40FC /* Pulsar.rle */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -89,6 +90,7 @@
 		963E98C41CA0D15300299B80 /* LifeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LifeView.swift; sourceTree = "<group>"; };
 		963E98C51CA0D15400299B80 /* LifeRenderer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LifeRenderer.swift; sourceTree = "<group>"; };
 		96AD973C1CA23C090035E676 /* WorldTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WorldTests.swift; sourceTree = "<group>"; };
+		96D6E55B2E4E8896006E40FC /* Pulsar.rle */ = {isa = PBXFileReference; lastKnownFileType = text; path = Pulsar.rle; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -130,6 +132,7 @@
 				96003F2C21394BB8003CF2CE /* LwssTagalong.rle */,
 				96003F1C2138FABD003CF2CE /* Pentadecathlon.lif */,
 				96003F2821390735003CF2CE /* PiGun.lif */,
+				96D6E55B2E4E8896006E40FC /* Pulsar.rle */,
 				96003F2E21412DA3003CF2CE /* TenCellInf.rle */,
 				962B3882261440B000D829EA /* GrandfatherProblem.rle */,
 				962B38872614411F00D829EA /* Eater.rle */,
@@ -324,6 +327,7 @@
 				96003F1B2138F8D4003CF2CE /* Block.lif in Resources */,
 				96003F232138FD3B003CF2CE /* BiBlock.lif in Resources */,
 				96003F212138FB7A003CF2CE /* Blinker|.lif in Resources */,
+				96D6E55C2E4E88A1006E40FC /* Pulsar.rle in Resources */,
 				96003F1D2138FABD003CF2CE /* Pentadecathlon.lif in Resources */,
 				96003F2D21394BB8003CF2CE /* LwssTagalong.rle in Resources */,
 				962B38882614411F00D829EA /* Eater.rle in Resources */,

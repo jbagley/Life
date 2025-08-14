@@ -1,0 +1,8 @@
+#N Pulsar
+#C 4 phase oscillatbr, sun like
+x = 13, y = 13, rule = 23/3
+2b3o3b3o2b$13b$o4bobo4bo$o4bobo4bo$o4bobo4bo$2b3o3b3o$
+13b$
+2b3o3b3o$o4bobo4bo$o4bobo4bo$o4bobo4bo$
+13b$
+2b3o3b3o2b$13b!
