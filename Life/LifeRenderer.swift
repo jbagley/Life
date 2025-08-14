@@ -11,31 +11,21 @@ import QuartzCore
 
 final class LifeRenderer {
     
-    private var liveCellCache: [CGRect] = []
-    private let liveColor: CGColor
-    private let transparentLiveColor: CGColor
-    
-    init(liveColor: CGColor) {
-        self.liveColor = liveColor
-        self.transparentLiveColor = liveColor.copy(alpha: 0.6) ?? liveColor
-    }
-    
     func draw(
         layer: CALayer,
         context: CGContext,
-        world: World,
-        cellBounds: [CGRect],
+        liveCellRects: [CGRect],
+        frameSize: CGSize,
+        gridRows: Int,
+        gridCols: Int,
+        liveColor: CGColor,
         inLiveResize: Bool
     ) {
-        guard !cellBounds.isEmpty else { return }
-        
         handleLiveResize(layer: layer, inLiveResize: inLiveResize)
         
-        buildLiveCellRects(world: world, cellBounds: cellBounds)
+        drawLiveCells(context: context, liveCellRects: liveCellRects, liveColor: liveColor)
         
-        drawLiveCells(context: context)
-        
-        drawGridLines(context: context, cellBounds: cellBounds)
+        drawGridLines(context: context, frameSize: frameSize, gridRows: gridRows, gridCols: gridCols)
     }
     
     private func handleLiveResize(layer: CALayer, inLiveResize: Bool) {
@@ -48,38 +38,34 @@ final class LifeRenderer {
         )
     }
     
-    private func buildLiveCellRects(world: World, cellBounds: [CGRect]) {
-        liveCellCache.removeAll(keepingCapacity: true)
+    private func drawLiveCells(context: CGContext, liveCellRects: [CGRect], liveColor: CGColor) {
+        let transparentColor = liveColor.copy(alpha: 0.6) ?? liveColor
+        context.setFillColor(transparentColor)
+        context.fill(liveCellRects)
+    }
+    
+    private func drawGridLines(context: CGContext, frameSize: CGSize, gridRows: Int, gridCols: Int) {
+        let cellWidth = frameSize.width / CGFloat(gridCols)
+        let cellHeight = frameSize.height / CGFloat(gridRows)
         
-        for index in world.fGrid.indices {
-            if world.fGrid[index] == 1.0 && index < cellBounds.count {
-                let bounds = insetCellBounds(cellBounds[index])
-                liveCellCache.append(bounds)
-            }
-        }
-    }
-    
-    private func insetCellBounds(_ bounds: CGRect) -> CGRect {
-        if bounds.width > 2.0 && bounds.height > 2.0 {
-            return bounds.insetBy(dx: 1.0, dy: 1.0)
-        }
-        return bounds
-    }
-    
-    private func drawLiveCells(context: CGContext) {
-        context.setFillColor(transparentLiveColor)
-        context.fill(liveCellCache)
-    }
-    
-    private func drawGridLines(context: CGContext, cellBounds: [CGRect]) {
-        guard !cellBounds.isEmpty else { return }
-        
-        let cellSize = cellBounds[0].size
-        guard cellSize.width > 8 && cellSize.height > 8 else { return }
+        guard cellWidth > 8 && cellHeight > 8 else { return }
         
         context.setStrokeColor(NSColor.gray.cgColor)
-        for bounds in cellBounds {
-            context.stroke(bounds)
+        
+        // Vertical lines
+        (0...gridCols).forEach { col in
+            let x = CGFloat(col) * cellWidth
+            context.move(to: CGPoint(x: x, y: 0))
+            context.addLine(to: CGPoint(x: x, y: frameSize.height))
         }
+        
+        // Horizontal lines  
+        (0...gridRows).forEach { row in
+            let y = CGFloat(row) * cellHeight
+            context.move(to: CGPoint(x: 0, y: y))
+            context.addLine(to: CGPoint(x: frameSize.width, y: y))
+        }
+        
+        context.strokePath()
     }
 }

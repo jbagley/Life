@@ -15,20 +15,12 @@ final public class LifeView : NSView, CALayerDelegate
    init(frame: NSRect, life: GameOfLife)
    {
       fLife = life
-
-      fCellBounds = [NSRect]()
-      fCellBounds.reserveCapacity(fLife!.currentWorld.length)
-      fRenderer = LifeRenderer(liveColor: NSColor.green.cgColor)
-
       super.init(frame: frame)
    }
    
 
    public required init?(coder: NSCoder)
    {
-      fCellBounds = [NSRect]()
-      fRenderer = LifeRenderer(liveColor: NSColor.green.cgColor)
-
       super.init(coder: coder)
    }
    
@@ -66,11 +58,11 @@ final public class LifeView : NSView, CALayerDelegate
    
    public func indexOfCellContainingPoint(loc: NSPoint) -> Int?
    {
-      for (i, b) in fCellBounds.enumerated()
+      for (index, bounds) in fCellBounds.enumerated()
       {
-         if (b.contains(loc))
+         if (bounds.contains(loc))
          {
-            return i
+            return index
          }
       }
       return nil
@@ -166,20 +158,39 @@ final public class LifeView : NSView, CALayerDelegate
 
    public func draw(_ layer: CALayer, in ctx: CGContext)
    {
-      if (self.inLiveResize)
-      {
-         self.CalcCellBounds()
-      }
+      guard let life = fLife else { return }
+      let world = life.currentWorld
       
-      guard let world = self.fLife?.currentWorld else { return }
+      let frameSize = layer.frame.size
+      let liveCellRects = computeLiveCellRects(world: world, life: life, frameSize: frameSize)
       
       fRenderer.draw(
          layer: layer,
          context: ctx,
-         world: world,
-         cellBounds: fCellBounds,
+         liveCellRects: liveCellRects,
+         frameSize: frameSize,
+         gridRows: life.height,
+         gridCols: life.width,
+         liveColor: fLiveColor,
          inLiveResize: inLiveResize
       )
+   }
+   
+   private func computeLiveCellRects(world: World, life: GameOfLife, frameSize: CGSize) -> [CGRect] {
+
+      return world.fGrid
+         .enumerated()
+         .compactMap { (index, cellValue) -> CGRect? in
+            if (cellValue != 1.0) { return nil }
+            
+            var cellRect = fCellBounds[index];
+
+            // Inset larger cells
+            if cellRect.width > 2.0 && cellRect.height > 2.0 {
+               cellRect = cellRect.insetBy(dx: 1.0, dy: 1.0)
+            }
+            return cellRect
+         }
    }
    
    
@@ -220,8 +231,8 @@ final public class LifeView : NSView, CALayerDelegate
    
    public var fContextualMenuPoint : NSPoint?
    
-   var fCellBounds: [CGRect]
-   let fRenderer: LifeRenderer
+   var fCellBounds = [CGRect]()
+   let fRenderer = LifeRenderer()
 
    var fLife: GameOfLife? = nil { didSet { self.CalcCellBounds() } }
    
