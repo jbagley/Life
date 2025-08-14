@@ -6,9 +6,10 @@
 //  Copyright © 2016 Jason Bagley. All rights reserved.
 //
 
-import Cocoa
+@preconcurrency import Cocoa
 
 @main
+@MainActor
 class AppDelegate: NSObject, NSApplicationDelegate {
 
 

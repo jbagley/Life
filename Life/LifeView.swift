@@ -6,11 +6,12 @@
 //  Copyright © 2016 Jason Bagley. All rights reserved.
 //
 
-import Cocoa
+@preconcurrency import Cocoa
 
 /// TODO Needs to be informed when game world resizes to realloc fCellBounds and fLiveCellCache
 
-final public class LifeView : NSView, CALayerDelegate
+@MainActor
+final public class LifeView : NSView, @preconcurrency CALayerDelegate
 {
    init(frame: NSRect, life: GameOfLife)
    {
@@ -25,34 +26,36 @@ final public class LifeView : NSView, CALayerDelegate
    }
    
    
-   override public func awakeFromNib()
+   nonisolated override public func awakeFromNib()
    {
-      self.wantsLayer = true
-      self.layer?.backgroundColor = fDeadColor
-      
-      self.initFrameLayer();
-      self.initMessageLayer();
-      
-      self.layer?.sublayers = [ fGenerationLayer, fMessageLayer ]
-      
-      if let filter = CIFilter(name:"CIGaussianGradient")
-      {
-         self.layerUsesCoreImageFilters = true
+      MainActor.assumeIsolated {
+         self.wantsLayer = true
+         self.layer?.backgroundColor = fDeadColor
          
-         filter.name = "zoomBlur"
-         //!!!self.layer?.filters = [filter]
-         if let size = self.layer?.frame.size
+         self.initFrameLayer();
+         self.initMessageLayer();
+         
+         self.layer?.sublayers = [ fGenerationLayer, fMessageLayer ]
+         
+         if let filter = CIFilter(name:"CIGaussianGradient")
          {
-            self.layer?.setValue(CIVector(x: size.width * 2.0, y: size.height * 2.0), // ???
-                                 forKeyPath: "filters.zoomBlur.inputCenter")
-            self.layer?.setValue(size.width * 2.0, forKeyPath: "filters.zoomBlur.inputRadius")
+            self.layerUsesCoreImageFilters = true
+            
+            filter.name = "zoomBlur"
+            //!!!self.layer?.filters = [filter]
+            if let size = self.layer?.frame.size
+            {
+               self.layer?.setValue(CIVector(x: size.width * 2.0, y: size.height * 2.0), // ???
+                                    forKeyPath: "filters.zoomBlur.inputCenter")
+               self.layer?.setValue(size.width * 2.0, forKeyPath: "filters.zoomBlur.inputRadius")
+            }
+            self.layer?.setValue(CIColor(red: 1.0, green: 0.0, blue: 0.0, alpha: 0.5),
+                                 forKeyPath: "filters.zoomBlur.inputColor0")
+            self.layer?.setValue(CIColor(red: 0.0, green: 0.0, blue: 1.0, alpha: 0.5),
+                                 forKeyPath: "filters.zoomBlur.inputColor1")
          }
-         self.layer?.setValue(CIColor(red: 1.0, green: 0.0, blue: 0.0, alpha: 0.5),
-                              forKeyPath: "filters.zoomBlur.inputColor0")
-         self.layer?.setValue(CIColor(red: 0.0, green: 0.0, blue: 1.0, alpha: 0.5),
-                              forKeyPath: "filters.zoomBlur.inputColor1")
+         self.layer?.delegate = self
       }
-      self.layer?.delegate = self
    }
 
    

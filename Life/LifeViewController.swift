@@ -6,8 +6,9 @@
 //  Copyright © 2016 Jason Bagley. All rights reserved.
 //
 
-import Cocoa
+@preconcurrency import Cocoa
 
+@MainActor
 class LifeViewController: NSViewController
 {
    required init?(coder: NSCoder)
@@ -133,7 +134,7 @@ class LifeViewController: NSViewController
       self.lifeView.needsDisplay = true;
       
       fTimer?.invalidate()
-      fTimer = Timer.scheduledTimer(timeInterval: 1.0 / 30.0, target: self,
+      fTimer = Timer.scheduledTimer(timeInterval: 1.0 / 60.0, target: self,
                                     selector: #selector(Tick),
                                     userInfo: nil, repeats: true)
    }
@@ -221,17 +222,14 @@ class LifeViewController: NSViewController
          return;
       }
       
-      DispatchQueue.main.asyncAfter(deadline: DispatchTime.now())
-      { () -> Void in
-         self.lifeView.needsDisplay = true
-         
-         // This has a side effect of setting the fGen label text
-         self.fGeneration += 1
-         
-         if (self.fTickTiming.isNormal)
-         {
-            self.fFpsLabel?.intValue = Int32(1.0 / self.fTickTiming);
-         }
+      self.lifeView.needsDisplay = true
+      
+      // This has a side effect of setting the fGen label text
+      self.fGeneration += 1
+      
+      if (self.fTickTiming.isNormal)
+      {
+         self.fFpsLabel?.intValue = Int32(1.0 / self.fTickTiming);
       }
    }
 
