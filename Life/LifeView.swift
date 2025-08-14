@@ -18,8 +18,7 @@ final public class LifeView : NSView, CALayerDelegate
 
       fCellBounds = [NSRect]()
       fCellBounds.reserveCapacity(fLife!.currentWorld.length)
-      fLiveCellCache = [CGRect]()
-      fLiveCellCache.reserveCapacity(fLife!.currentWorld.length)
+      fRenderer = LifeRenderer(liveColor: NSColor.green.cgColor)
 
       super.init(frame: frame)
    }
@@ -28,7 +27,7 @@ final public class LifeView : NSView, CALayerDelegate
    public required init?(coder: NSCoder)
    {
       fCellBounds = [NSRect]()
-      fLiveCellCache = [CGRect]()
+      fRenderer = LifeRenderer(liveColor: NSColor.green.cgColor)
 
       super.init(coder: coder)
    }
@@ -169,47 +168,18 @@ final public class LifeView : NSView, CALayerDelegate
    {
       if (self.inLiveResize)
       {
-         layer.setValue(CIVector(x: self.frame.size.width / 2.0, y: self.frame.size.height / 2.0),
-                        forKeyPath: "filters.zoomBlur.inputCenter")
          self.CalcCellBounds()
       }
       
-      let world = self.fLife!.currentWorld
+      guard let world = self.fLife?.currentWorld else { return }
       
-      // Cache live cell bounds, dead cells are background color
-      fLiveCellCache.removeAll()
-      for (index, val) in world.fGrid.enumerated()
-      {
-         if (1.0 == val && index < fCellBounds.count)
-         {
-            var bounds = fCellBounds[index];
-            if (bounds.width > 2.0 && bounds.height > 2.0)
-            {
-               bounds = bounds.insetBy(dx: 1.0, dy: 1.0)
-            }
-            fLiveCellCache.append(bounds)
-         }
-      }
-
-      if let color = fLiveColor.copy(alpha:0.6)
-      {
-         ctx.setFillColor(color)
-      }
-      else
-      {
-         ctx.setFillColor(fLiveColor)
-      }
-   
-      ctx.fill(fLiveCellCache)
-
-      if (fCellBounds[0].size.width > 8 && fCellBounds[0].size.height > 8)
-      {
-         ctx.setStrokeColor(NSColor.gray.cgColor)
-         for bounds in fCellBounds
-         {
-            ctx.stroke(bounds)
-         }
-      }
+      fRenderer.draw(
+         layer: layer,
+         context: ctx,
+         world: world,
+         cellBounds: fCellBounds,
+         inLiveResize: inLiveResize
+      )
    }
    
    
@@ -251,7 +221,7 @@ final public class LifeView : NSView, CALayerDelegate
    public var fContextualMenuPoint : NSPoint?
    
    var fCellBounds: [CGRect]
-   var fLiveCellCache: [CGRect] // not always valid, kept to prevent allocation in drawLayer
+   let fRenderer: LifeRenderer
 
    var fLife: GameOfLife? = nil { didSet { self.CalcCellBounds() } }
    

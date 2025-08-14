@@ -33,6 +33,7 @@
 		963E98C11CA0CEA800299B80 /* World.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98C01CA0CEA800299B80 /* World.swift */; };
 		963E98C31CA0D03300299B80 /* GameOfLife.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98C21CA0D03300299B80 /* GameOfLife.swift */; };
 		963E98C51CA0D15300299B80 /* LifeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98C41CA0D15300299B80 /* LifeView.swift */; };
+		963E98C61CA0D15400299B80 /* LifeRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963E98C51CA0D15400299B80 /* LifeRenderer.swift */; };
 		96AD973D1CA23C090035E676 /* WorldTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96AD973C1CA23C090035E676 /* WorldTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -86,6 +87,7 @@
 		963E98C01CA0CEA800299B80 /* World.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = World.swift; sourceTree = "<group>"; };
 		963E98C21CA0D03300299B80 /* GameOfLife.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GameOfLife.swift; sourceTree = "<group>"; };
 		963E98C41CA0D15300299B80 /* LifeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LifeView.swift; sourceTree = "<group>"; };
+		963E98C51CA0D15400299B80 /* LifeRenderer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LifeRenderer.swift; sourceTree = "<group>"; };
 		96AD973C1CA23C090035E676 /* WorldTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WorldTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -200,6 +202,7 @@
 			children = (
 				963E98991CA0CD8000299B80 /* Main.storyboard */,
 				963E98C41CA0D15300299B80 /* LifeView.swift */,
+				963E98C51CA0D15400299B80 /* LifeRenderer.swift */,
 			);
 			name = UI;
 			sourceTree = "<group>";
@@ -354,6 +357,7 @@
 			files = (
 				961FC50221379CB5004F891E /* LifeFile.swift in Sources */,
 				963E98C51CA0D15300299B80 /* LifeView.swift in Sources */,
+				963E98C61CA0D15400299B80 /* LifeRenderer.swift in Sources */,
 				963E98C31CA0D03300299B80 /* GameOfLife.swift in Sources */,
 				963E98961CA0CD7F00299B80 /* LifeViewController.swift in Sources */,
 				963E98941CA0CD7F00299B80 /* AppDelegate.swift in Sources */,
